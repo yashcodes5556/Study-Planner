@@ -1,0 +1,38 @@
+You are a senior full-stack engineer. Continue the EXISTING Study Planner website in this folder; do not redesign it or replace its working features.
+
+FILES
+- index.html is the current Study Planner Phase 5 UI and frontend source.
+- backend/supabase-schema-rls.sql is the intended PostgreSQL schema and RLS policy setup.
+- .env.example documents frontend-safe Supabase values.
+
+GOAL
+Finish a genuine Supabase-backed Study Planner app while preserving the exact current UI and working local-first fallback. The current page already has scheduler, subjects/exams, availability, session history, analytics, and a basic Supabase auth modal. Do not claim cloud CRUD is implemented until you implement and test it.
+
+IMPLEMENT IN THIS ORDER
+1. Inspect every section and all JS in index.html before editing. Keep existing IDs, CSS, page navigation, scheduler rules, CRUD and analytics.
+2. Use Supabase JS v2 already loaded by CDN. Read URL and publishable/anon key from a clear configuration screen or explicit public config file. Never request or embed service-role key or DB password. Validate HTTPS project URL.
+3. Implement sign-up, sign-in, sign-out, persisted auth session, password reset and auth state change listener. Show clear loading, error and empty states.
+4. Implement real authenticated CRUD and initial load for all four tables:
+   - subjects: id, owner_id, name, difficulty
+   - exams: id, subject_id, date
+   - availability: id, owner_id, weekday, start, end
+   - sessions: id, owner_id, subject_id, date, start, end, type, generated, completed
+   Use auth user UUID as owner_id. Database-generated UUIDs are used for cloud rows. Keep local UI identifiers separate if necessary; maintain a reliable mapping between local IDs and remote UUIDs.
+5. On successful sign-in, load cloud rows and map them into the exact existing in-memory object shapes consumed by the renderers. Ensure exam subject references and session subject references remain valid. Do not seed demo rows into a signed-in account.
+6. Route create/update/delete actions through Supabase when signed in. Update UI only after successful response; on error show message and do not silently pretend success. Keep local mode when not signed in.
+7. Add a one-time, explicit local-to-cloud migration flow. Show counts and ask for confirmation. Avoid duplicates with a migration marker and stable IDs/upsert strategy. Never clear localStorage unless the user explicitly confirms after successful verification. Handle partial failures and retry safely.
+8. RLS must enforce per-user access. Use the supplied SQL as the baseline, but inspect existing database schema and adjust only when necessary. Never weaken RLS. For exams/sessions verify ownership through the linked subject. Check that authenticated role can access the four exposed tables.
+9. Ensure the scheduler can operate on cloud-loaded data and persists generated, manual, completed, edited and deleted sessions. Analytics must calculate from real session records.
+10. Add a visible cloud/local status indicator. Do not label as cloud-connected unless auth is valid and table reads have succeeded.
+11. Test JS syntax, all CRUD paths, auth flows, RLS failure for cross-user access, local fallback, migration retry, refresh persistence, scheduler overlap/availability rules and responsive layouts. Report tests not run honestly.
+12. Provide updated complete source, SQL, .env.example, README, test report and deployment steps. No deployment claims unless actually deployed.
+
+DATABASE NOTES
+The provided SQL expects UUID primary keys and the exact columns listed above. Inspect the existing Supabase tables first. If the user's existing tables differ, create a safe ALTER/migration script; do not drop tables or delete user data. Apply schema changes only with explicit authorization. Confirm Data API exposure and RLS for all four tables.
+
+OUTPUT REQUIREMENTS
+- Keep index.html runnable as a static website.
+- Include all additional files required for real backend functionality.
+- List exact dashboard actions still required from the user.
+- Never expose secrets in source, logs, screenshots or commits.
+- Do not claim the backend works until a real signed-in test has successfully inserted, read, updated and deleted a record under RLS.
