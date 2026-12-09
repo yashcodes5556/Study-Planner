@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<title>Study Planner — AI-Based Study Planner</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182230;--muted:#778396;--line:#e8edf4;--brand:#5b63d9;--brand2:#777ef0;--teal:#1aa995;--amber:#e9a23b;--purple:#9b72cf;--shadow:0 12px 34px rgba(31,43,75,.06);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:800;font-size:19px;letter-spacing:-.5px}.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#6269e5,#8b8ff5);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 16px #686ee544}.nav-label{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#a0a9b8;padding:8px 12px 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#687487;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;font-weight:650;transition:.2s}.nav button:hover{background:#f5f6ff;color:var(--brand)}.nav button.active{background:#eef0ff;color:var(--brand)}.nav .ico{width:21px;text-align:center;font-size:18px}.side-bottom{margin-top:auto}.demo-note{background:#f5f6ff;border:1px solid #e8eaff;padding:14px;border-radius:14px;color:#70789a;font-size:12px}.demo-note strong{display:block;color:#535cc4;margin-bottom:4px}.main{margin-left:252px;min-height:100vh}.topbar{height:78px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:4}.crumb{font-weight:750;font-size:14px}.crumb small{display:block;color:var(--muted);font-size:11px;font-weight:500}.top-actions{display:flex;align-items:center;gap:12px}.demo-pill{background:#fff6e9;color:#a66a14;border:1px solid #f6e5c9;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:800}.avatar{height:36px;width:36px;border-radius:50%;background:#e8eaff;color:#555dcc;display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:34px 38px 60px}.view{display:none;animation:appear .25s ease}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:850;color:var(--brand);margin-bottom:7px}.heading h1{font-size:29px;letter-spacing:-1.1px;margin:0 0 5px}.heading p{margin:0;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#4e5a6c;border-radius:11px;padding:10px 15px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.soft{background:#f1f2ff;border-color:#e5e7ff;color:var(--brand)}.hero{background:linear-gradient(110deg,#535bd0,#777de8 70%,#8b91f4);border-radius:22px;color:white;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:10%;top:-150px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.hero h2{font-size:23px;margin:0 0 6px;letter-spacing:-.6px}.hero p{margin:0;color:#e3e5ff;max-width:570px}.hero .btn{position:relative;z-index:1;background:white;color:#555dcc;border:0;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:34px;height:34px;border-radius:11px;background:#eff0ff;color:var(--brand);display:grid;place-items:center;font-size:17px}.stat-icon.teal{background:#e7f8f5;color:var(--teal)}.stat-icon.amber{background:#fff5e6;color:var(--amber)}.stat-icon.purple{background:#f4edfb;color:var(--purple)}.stat-value{font-size:27px;font-weight:820;letter-spacing:-1px;margin:9px 0 1px}.stat-foot{font-size:11px;color:#98a2b1}.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}.panel{padding:21px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h3{font-size:15px;margin:0;letter-spacing:-.2px}.panel-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.tag{font-size:10px;font-weight:800;color:#6b72d6;background:#f0f1ff;border-radius:20px;padding:6px 9px}.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:150px;padding-top:12px}.day-bar{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:8px}.bar-track{height:105px;width:100%;max-width:34px;border-radius:9px;background:#f0f2f8;display:flex;align-items:end;overflow:hidden}.bar-fill{width:100%;border-radius:9px;background:linear-gradient(180deg,#8a8ff2,#5c64d9)}.day-bar small{font-size:10px;color:var(--muted)}.task-list{display:grid;gap:12px}.task{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:13px}.task-dot{width:9px;height:38px;border-radius:9px;background:var(--brand)}.task-dot.teal{background:var(--teal)}.task-dot.amber{background:var(--amber)}.task-info{flex:1;min-width:0}.task-info strong{display:block;font-size:12px}.task-info small{color:var(--muted);font-size:10px}.task-time{font-size:10px;color:#788396;white-space:nowrap}.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-links button{padding:13px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;color:var(--ink)}.quick-links button strong{display:block;font-size:12px}.quick-links button small{color:var(--muted);font-size:10px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}.week-switch{display:flex;align-items:center;gap:10px;font-weight:750}.week-switch button{width:32px;height:32px;border:1px solid var(--line);background:white;border-radius:9px;color:#687487}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.calendar-day{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:205px;padding:12px 9px}.calendar-day.today{border-color:#9da2f2;box-shadow:0 0 0 2px #eeeeff}.day-name{font-size:10px;color:var(--muted);font-weight:750}.day-date{font-size:18px;font-weight:800;margin:3px 0 12px}.session-chip{display:block;padding:8px 7px;border-radius:9px;background:#f0f1ff;color:#545dc4;margin-bottom:7px;font-size:10px;line-height:1.35}.session-chip.teal{background:#e9f8f5;color:#138d7c}.session-chip.amber{background:#fff5e8;color:#a66b1b}.session-chip b{display:block;font-size:10px}.subject-list{display:grid;gap:11px}.subject-row{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:14px}.subject-symbol{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;background:#eff0ff;color:var(--brand);font-size:18px}.subject-meta{flex:1}.subject-meta strong{font-size:13px;display:block}.subject-meta small{font-size:10px;color:var(--muted)}.difficulty{font-size:10px;padding:5px 9px;border-radius:20px;font-weight:800}.difficulty.high{background:#fff0ee;color:#d16c5e}.difficulty.medium{background:#fff5e6;color:#b47a24}.difficulty.easy{background:#eaf8f2;color:#268d6a}.exam-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.exam-row:last-child{border:0}.exam-row strong{display:block;font-size:12px}.exam-row small{color:var(--muted);font-size:10px}.exam-date{background:#f4f5ff;color:#5d64cf;padding:8px 10px;border-radius:10px;text-align:center;font-size:10px;font-weight:800;min-width:54px}.availability-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.availability-item{border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center}.availability-item strong{font-size:12px}.availability-item small{display:block;color:var(--muted);font-size:10px}.hours{font-weight:800;color:#555dcc;font-size:12px}.progress-line{height:8px;border-radius:9px;background:#eef0f5;overflow:hidden;margin-top:8px}.progress-line span{display:block;height:100%;border-radius:9px;background:var(--brand)}.history-table{width:100%;border-collapse:collapse}.history-table th{text-align:left;font-size:10px;color:#99a3b2;font-weight:800;padding:10px;border-bottom:1px solid var(--line)}.history-table td{padding:13px 10px;border-bottom:1px solid #f0f2f6;font-size:11px}.history-table tr:last-child td{border:0}.status{color:#178a72;background:#eaf8f4;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800}.empty-hint{padding:17px;background:#f7f8ff;border-radius:12px;color:#7c84a3;font-size:11px}.mobile-menu{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#20283a;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:none}.footer-note{color:#a1a9b6;text-align:center;font-size:10px;padding:18px}
+@media(max-width:1050px){.sidebar{width:220px}.main{margin-left:220px}.content{padding:28px 24px}.topbar{padding:0 24px}.stats{grid-template-columns:repeat(2,1fr)}.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{width:260px;transform:translateX(-100%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:66px;padding:0 16px}.mobile-menu{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);background:white;border-radius:10px;margin-right:10px}.crumb{margin-right:auto}.top-actions{gap:7px}.demo-pill{display:none}.content{padding:23px 15px 45px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:25px}.hero{padding:23px;align-items:flex-start;flex-direction:column}.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:23px}.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-day{min-height:165px}.availability-grid{grid-template-columns:1fr}.history-wrap{overflow-x:auto}.history-table{min-width:550px}.week-bars{gap:5px}}
+
+/* Phase 2 — subject and examination management */
+.management-toolbar{display:flex;gap:10px;margin:0 0 17px;flex-wrap:wrap}.search-field{display:flex;align-items:center;gap:8px;flex:1;min-width:190px;border:1px solid var(--line);background:#fbfcfe;border-radius:11px;padding:0 12px;color:#8993a3}.search-field input{border:0;outline:0;background:transparent;width:100%;padding:10px 0;color:var(--ink);font-size:12px}.filter-select{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;color:#687487;font-size:12px}.subject-row{min-width:0}.subject-row .subject-meta{min-width:0}.subject-row .subject-meta strong{overflow-wrap:anywhere}.subject-actions{display:flex;gap:6px}.mini-action{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px;color:#657084;font-size:10px;font-weight:750}.mini-action:hover{background:#f4f5ff;color:var(--brand)}.mini-action.delete:hover{background:#fff1ef;color:#c45e52}.difficulty.hard{background:#fff0ee;color:#d16c5e}.difficulty.medium{background:#fff5e6;color:#b47a24}.difficulty.easy{background:#eaf8f2;color:#268d6a}.exam-list{display:grid;gap:10px}.exam-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px}.exam-card.soon{border-color:#f0d39e;background:#fffcf6}.exam-card.past{opacity:.66}.exam-symbol{width:40px;height:40px;border-radius:12px;background:#f1f2ff;color:var(--brand);display:grid;place-items:center;flex-shrink:0}.exam-info{flex:1;min-width:0}.exam-info strong{display:block;font-size:12px}.exam-info small{color:var(--muted);font-size:10px}.exam-countdown{font-size:10px;font-weight:800;color:#6b72d6;background:#f0f1ff;padding:6px 9px;border-radius:20px;white-space:nowrap}.exam-card.soon .exam-countdown{background:#fff0d9;color:#a66a14}.exam-card.past .exam-countdown{background:#f0f1f3;color:#7c8795}.empty-state{text-align:center;padding:28px 12px;color:#8b95a5}.empty-state[hidden]{display:none}.empty-state>span{font-size:24px;color:#a0a5e9}.empty-state strong{display:block;color:#586477;font-size:13px;margin-top:6px}.empty-state p{font-size:11px;margin:4px 0 0}.storage-foot{display:flex;align-items:center;gap:8px;color:#929bab;font-size:10px;padding:0 4px 8px}.storage-dot{width:7px;height:7px;background:#1aa995;border-radius:50%}.modal-backdrop{position:fixed;inset:0;background:#18223075;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.open{display:flex}.modal{background:#fff;width:min(100%,440px);border-radius:20px;padding:24px;box-shadow:0 25px 70px #10182a35;animation:appear .18s ease}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.modal-head h2{font-size:21px;letter-spacing:-.6px;margin:0}.icon-btn{border:0;background:#f3f4f8;border-radius:9px;width:32px;height:32px;font-size:22px;color:#687487}.form-label{display:block;font-size:11px;font-weight:750;color:#5d6879;margin:14px 0 6px}.form-control{width:100%;border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:11px 12px;outline:0;color:var(--ink);font-size:13px}.form-control:focus{border-color:#9298ed;box-shadow:0 0 0 3px #ededff}.form-error{min-height:17px;color:#c45e52;font-size:11px;margin:8px 0 0}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.exam-date-label{font-size:10px;color:var(--muted)}@media(max-width:700px){.subject-row{flex-wrap:wrap}.subject-actions{margin-left:auto}.exam-card{flex-wrap:wrap}.exam-countdown{margin-left:auto}.management-toolbar{align-items:stretch}.filter-select{flex:1}}
+
+
+/* Phase 3 — Availability management */
+.availability-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.availability-day-card{border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.availability-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.availability-day-head strong{font-size:13px}.day-toggle{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;font-weight:700}.day-toggle input{accent-color:var(--brand);width:16px;height:16px}.slot-list{display:grid;gap:8px}.slot-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #edf0f5;border-radius:11px;background:#fafbfe}.slot-time{font-size:11px;font-weight:750;flex:1}.slot-actions{display:flex;gap:5px}.mini-action{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:700;color:#626d7e}.mini-action.delete{color:#c65d58}.day-disabled{opacity:.55}.day-disabled .slot-list{display:none}.daily-summary{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.daily-summary-item{background:#f8f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 9px;text-align:center}.daily-summary-item strong{display:block;font-size:11px}.daily-summary-item span{display:block;color:var(--brand);font-size:16px;font-weight:850;margin-top:4px}.daily-summary-item small{font-size:9px;color:var(--muted)}.availability-add-inline{width:100%;margin-top:9px;border:1px dashed #cfd3ef;background:#fafaff;color:var(--brand);border-radius:10px;padding:8px;font-size:11px;font-weight:750}.modal-backdrop{position:fixed;inset:0;background:#17203370;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.open{display:flex}.modal{width:min(100%,460px);background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 70px #10182b33}.modal-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}.modal-head h2{font-size:18px;margin:0}.modal-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.icon-btn{border:0;background:#f3f4f8;border-radius:9px;width:32px;height:32px;font-size:20px;color:#657083}.modal form label{display:block;font-size:11px;font-weight:750;margin:12px 0 6px}.modal input,.modal select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-error{min-height:17px;color:#c65353;font-size:11px;margin:8px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+@media(max-width:900px){.daily-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.availability-days{grid-template-columns:1fr}.daily-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr 1fr}}
+
+
+/* Phase 4 — intelligent scheduling engine */
+.scheduler-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 15px}
+.scheduler-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scheduler-controls label{font-size:11px;color:var(--muted);font-weight:700}
+.scheduler-controls select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font-size:11px}
+.calendar-day{min-width:0}
+.calendar-day .day-date{margin-bottom:9px}
+.session-chip{position:relative;overflow-wrap:anywhere}
+.session-chip .session-actions{display:flex;gap:4px;margin-top:6px}
+.session-chip .session-actions button{border:0;border-radius:5px;padding:3px 5px;background:#ffffffb8;color:inherit;font-size:9px;font-weight:800}
+.session-chip .session-meta{display:block;opacity:.8;font-size:9px;margin-top:3px}
+.calendar-day.past-day{background:#fafbfc}
+.week-summary-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.distribution-row{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 42px;align-items:center;gap:9px;margin:12px 0}
+.distribution-row strong{font-size:11px;overflow-wrap:anywhere}
+.distribution-track{height:8px;background:#eff1f6;border-radius:10px;overflow:hidden}
+.distribution-track span{display:block;height:100%;background:linear-gradient(90deg,#858bf0,#5b63d9);border-radius:10px}
+.distribution-row small{text-align:right;color:var(--muted);font-size:10px}
+.session-list{display:grid;gap:9px}
+.planned-session{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.planned-session-time{min-width:92px;font-size:11px;font-weight:800;color:var(--brand)}
+.planned-session-info{flex:1;min-width:0}
+.planned-session-info strong{display:block;font-size:12px}
+.planned-session-info small{display:block;color:var(--muted);font-size:10px}
+.session-type{font-size:9px;font-weight:800;border-radius:20px;padding:5px 8px;background:#f0f1ff;color:#6269d7;white-space:nowrap}
+.session-type.active-recall{background:#e8f8f4;color:#168b78}
+.session-type.practice{background:#fff4e5;color:#a86b19}
+.session-type.spaced-revision{background:#f5edfb;color:#8c61bc}
+.session-actions-list{display:flex;gap:5px}
+.session-actions-list button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 7px;font-size:10px;color:#667184}
+.session-actions-list button.delete{color:#c45e52}
+.engine-note{background:#f6f7ff;border:1px solid #e8eaff;color:#68719b;border-radius:12px;padding:12px 14px;font-size:11px;line-height:1.55;margin-top:12px}
+.engine-note strong{color:#555dcc}
+@media(max-width:900px){.week-summary-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.scheduler-toolbar{align-items:flex-start}.scheduler-controls{width:100%}.scheduler-controls select{flex:1}.planned-session{flex-wrap:wrap}.planned-session-time{min-width:80px}.session-actions-list{margin-left:auto}.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Phase 4 stability: prevent narrow-screen horizontal overflow and content/sidebar collisions. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.app,.main,.content,.view,.panel{min-width:0;max-width:100%}
+.main{width:calc(100% - 252px)}
+.content{width:100%;min-width:0}
+.calendar-day,.week-summary-grid,.grid-main,.scheduler-toolbar,.scheduler-controls{min-width:0}
+.scheduler-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+.scheduler-controls select{min-width:0;max-width:100%}
+.week-summary-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.calendar{min-width:0}
+@media(max-width:1050px){.main{width:calc(100% - 220px)}}
+@media(max-width:700px){.main{margin-left:0;width:100%}.content{padding:22px 15px 45px}.topbar{padding:0 15px}.week-summary-grid{grid-template-columns:minmax(0,1fr)}.scheduler-controls{width:100%}.scheduler-controls .btn{flex:1}.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.history-filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.history-filters>*{min-width:135px;flex:1}
+.history-table{min-width:700px}
+.history-table td{vertical-align:middle}
+.history-table .history-actions{display:flex;gap:5px;white-space:nowrap}
+.history-actions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 8px;font-size:10px;color:#667184;font-weight:700}
+.history-actions button.complete{color:#16866f;background:#effaf6;border-color:#d7f0e8}
+.history-actions button.delete{color:#c45e52}
+.status.pending{color:#a66a14;background:#fff5e6}
+.analytics-big{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 0 10px}
+.analytics-big strong{font-size:30px;letter-spacing:-1px}
+.analytics-big span,.analytics-row{font-size:11px;color:var(--muted)}
+.analytics-row{display:flex;justify-content:space-between;gap:10px;margin-top:15px}
+.analytics-row strong{color:var(--ink)}
+.analytics-bars{display:grid;gap:13px}
+.analytics-bar-row{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 45px;align-items:center;gap:9px;font-size:11px}
+.analytics-bar-row strong{overflow-wrap:anywhere}
+.analytics-bar-track{height:9px;border-radius:9px;background:#eff1f6;overflow:hidden}
+.analytics-bar-track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#858bf0,#5b63d9)}
+.analytics-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-height:145px}
+.analytics-day{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;height:145px;font-size:9px;color:var(--muted)}
+.analytics-day-track{height:105px;width:min(100%,30px);display:flex;align-items:end;background:#eff1f6;border-radius:8px;overflow:hidden}
+.analytics-day-track span{display:block;width:100%;background:linear-gradient(180deg,#858bf0,#5b63d9);border-radius:8px}
+@media(max-width:700px){.history-filters>*{min-width:100%}.history-table{min-width:700px}.analytics-bar-row{grid-template-columns:minmax(80px,1fr) 1.4fr 40px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">✦</span> Study Planner</div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="weekly"><span class="ico">▦</span>Weekly Plan</button>
+    <button data-page="subjects"><span class="ico">▤</span>Subjects & Exams</button>
+    <button data-page="availability"><span class="ico">◷</span>Availability</button>
+    <button data-page="history"><span class="ico">↗</span>Session History</button>
+  </nav>
+  <div class="side-bottom"><div class="demo-note"><strong>✦ Demo workspace</strong>Sample academic records are shown for preview. Your data is not connected to a server.</div></div>
+</aside>
+<div class="main">
+<header class="topbar">
+  <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+  <div class="crumb"><span id="topTitle">Weekly Plan</span><small>Your personal learning workspace</small></div>
+  <div class="top-actions"><button class="btn" id="supabaseOpenBtn" type="button">Connect account</button><span class="demo-pill" id="connectionStatus">LOCAL MODE</span><div class="avatar" id="userAvatar">S</div></div>
+</header>
+<main class="content">
+<section class="view active" id="weekly">
+  <div class="heading"><div><div class="eyebrow">YOUR WEEK AT A GLANCE</div><h1>Good morning, Student <span aria-hidden="true">✦</span></h1><p>A balanced plan turns your goals into steady progress.</p></div><div class="actions"><button class="btn" id="todayBtn">Today</button><button class="btn primary" id="addSessionBtn">＋ Add session</button></div></div>
+  <div class="hero"><div><div class="eyebrow" style="color:#e2e4ff">STUDY SMARTER, NOT LONGER</div><h2>Your next goal starts with one focused session.</h2><p>Use short, consistent study blocks and revisit important topics over time.</p></div><button class="btn" id="focusBtn">Start a focus timer&nbsp; ↗</button></div>
+  <div class="stats">
+    <article class="stat"><div class="stat-top">Total subjects <span class="stat-icon">▤</span></div><div class="stat-value" id="statSubjects">5</div><div class="stat-foot">Saved subjects</div></article>
+    <article class="stat"><div class="stat-top">Upcoming exams <span class="stat-icon amber">▣</span></div><div class="stat-value" id="statExams">3</div><div class="stat-foot">Saved examination dates</div></article>
+    <article class="stat"><div class="stat-top">Planned study hours <span class="stat-icon teal">◷</span></div><div class="stat-value" id="statHours">0h</div><div class="stat-foot">In the selected calendar week</div></article>
+    <article class="stat"><div class="stat-top">Completed sessions <span class="stat-icon purple">✓</span></div><div class="stat-value" id="statCompleted">8</div><div class="stat-foot">Of 12 planned sessions</div></article>
+  </div>
+  <div class="grid-main">
+    <section class="panel"><div class="panel-head"><div><h3>Weekly study activity</h3><p>Planned focus hours by day</p></div><span class="tag">THIS WEEK</span></div><div class="week-bars" aria-label="Weekly study hours"><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:65%"></div></div><small>Mon</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:82%"></div></div><small>Tue</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:48%"></div></div><small>Wed</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:92%"></div></div><small>Thu</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:70%"></div></div><small>Fri</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:38%"></div></div><small>Sat</small></div><div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:25%"></div></div><small>Sun</small></div></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Today's sessions</h3><p>Your next planned study blocks</p></div><span class="tag">TODAY</span></div><div class="task-list" id="todaySessionsList"><div class="empty-hint">No sessions planned for today yet. Generate a plan to get started.</div></div></section>
+  </div>
+  <div class="grid-main">
+    <section class="panel">
+      <div class="panel-head"><div><h3>Intelligent weekly calendar</h3><p>Sessions are placed only inside your saved availability.</p></div><span class="tag" id="calendarWeekTag">7 DAYS</span></div>
+      <div class="scheduler-toolbar">
+        <div class="week-switch"><button id="prevWeekBtn" aria-label="Previous week">‹</button><span id="weekLabel">This week</span><button id="nextWeekBtn" aria-label="Next week">›</button></div>
+        <div class="scheduler-controls">
+          <label for="revisionIntervals">Revision intervals</label>
+          <select id="revisionIntervals" aria-label="Revision intervals"><option value="1,3,6">1, 3 and 6 days</option><option value="1,2,4">1, 2 and 4 days</option><option value="2,4,6">2, 4 and 6 days</option></select>
+          <button class="btn primary" id="generatePlanBtn">✦ Generate plan</button>
+          <button class="btn soft" id="regeneratePlanBtn">↻ Regenerate</button>
+        </div>
+      </div>
+      <div class="calendar" id="calendar" aria-live="polite"></div>
+      <div class="engine-note"><strong>How smart scheduling works:</strong> Study Planner ranks subjects using exam urgency and difficulty, then balances allocations across subjects. It adds learning, active recall, practice and spaced-revision blocks, while checking availability and conflicts before saving.</div>
+    </section>
+    <div class="week-summary-grid">
+      <section class="panel"><div class="panel-head"><div><h3>Subject-wise study distribution</h3><p>Planned time in the selected week</p></div></div><div id="subjectDistribution"><div class="empty-hint">Generate a plan to see your study distribution.</div></div></section>
+      <section class="panel"><div class="panel-head"><div><h3>Planned sessions</h3><p>Manage or reschedule individual study blocks</p></div><button class="btn" id="addPlannedSessionBtn">＋ Add session</button></div><div id="plannedSessionList" class="session-list"><div class="empty-hint">No planned sessions in this week.</div></div></section>
+    </div>
+    <section class="panel"><div class="panel-head"><div><h3>Weekly goal</h3><p>Progress towards your planned study time</p></div></div><div style="display:flex;align-items:baseline;gap:7px"><strong style="font-size:31px" id="weeklyGoalHours">0h</strong><span style="color:var(--muted);font-size:12px">planned this week</span></div><div class="progress-line"><span id="weeklyGoalBar" style="width:0%"></span></div><p id="weeklyGoalCaption" style="font-size:11px;color:var(--muted);margin:10px 0 18px">Calculated from saved sessions.</p><div class="quick-links"><button data-go="subjects"><strong>＋ Manage subjects</strong><small>Review your courses</small></button><button data-go="availability"><strong>◷ Set availability</strong><small>View free study time</small></button></div></section>
+  </div>
+</section>
+<section class="view" id="subjects">
+  <div class="heading"><div><div class="eyebrow">YOUR ACADEMIC TRACKER</div><h1>Subjects & Exams</h1><p>Manage your courses and keep every examination date in view.</p></div><div class="actions"><button class="btn primary" id="addSubjectBtn">＋ Add subject</button><button class="btn" id="addExamBtn">＋ Add exam</button></div></div>
+  <div class="stats">
+    <article class="stat"><div class="stat-top">Total subjects <span class="stat-icon">▤</span></div><div class="stat-value" id="subjectTotalValue">0</div><div class="stat-foot">Saved in this browser</div></article>
+    <article class="stat"><div class="stat-top">Upcoming exams <span class="stat-icon amber">▣</span></div><div class="stat-value" id="upcomingExamValue">0</div><div class="stat-foot">Today and future dates</div></article>
+    <article class="stat"><div class="stat-top">High-priority subjects <span class="stat-icon purple">!</span></div><div class="stat-value" id="statHigh">0</div><div class="stat-foot">Marked as hard</div></article>
+    <article class="stat"><div class="stat-top">Average difficulty <span class="stat-icon teal">◈</span></div><div class="stat-value" id="statDifficulty">—</div><div class="stat-foot">Across saved subjects</div></article>
+  </div>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Subject management</h3><p>Add, update, search or remove your academic subjects.</p></div><span class="tag" id="subjectCountTag">0 SUBJECTS</span></div>
+    <div class="management-toolbar">
+      <label class="search-field"><span>⌕</span><input id="subjectSearch" type="search" placeholder="Search subjects..." aria-label="Search subjects"></label>
+      <select id="difficultyFilter" class="filter-select" aria-label="Filter by difficulty"><option value="all">All difficulties</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select>
+    </div>
+    <div id="subjectList" class="subject-list"></div>
+    <div id="subjectEmpty" class="empty-state" hidden><span>▤</span><strong>No subjects found</strong><p>Add a subject or change your search/filter.</p></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Examination management</h3><p>Track exam dates and see how much time remains.</p></div><button class="btn primary" id="addExamBtn2">＋ Add exam</button></div>
+    <div id="examList" class="exam-list"></div>
+    <div id="examEmpty" class="empty-state" hidden><span>▣</span><strong>No examinations yet</strong><p>Add an exam and associate it with one of your subjects.</p></div>
+  </section>
+  <div class="storage-foot"><span class="storage-dot"></span> Your subjects and exams are saved in this browser using localStorage. This is not a cloud account or backend database.</div>
+</section>
+<section class="view" id="availability">
+  <div class="heading"><div><div class="eyebrow">MAKE TIME FOR WHAT MATTERS</div><h1>Your Availability</h1><p>Build a weekly study schedule with flexible time slots for each day.</p></div><div class="actions"><button class="btn primary" id="addAvailabilityBtn">＋ Add time slot</button></div></div>
+  <div class="stats availability-stats">
+    <article class="stat"><div class="stat-top">Available days <span class="stat-icon">▦</span></div><div class="stat-value" id="availabilityDays">0 / 7</div><div class="stat-foot">Days with at least one study window</div></article>
+    <article class="stat"><div class="stat-top">Weekly availability <span class="stat-icon teal">◷</span></div><div class="stat-value" id="availabilityWeekly">0h</div><div class="stat-foot">Total available study time</div></article>
+    <article class="stat"><div class="stat-top">Morning availability <span class="stat-icon amber">☀</span></div><div class="stat-value" id="availabilityMorning">0 days</div><div class="stat-foot">Days with a slot starting before noon</div></article>
+    <article class="stat"><div class="stat-top">Evening availability <span class="stat-icon purple">☾</span></div><div class="stat-value" id="availabilityEvening">0 days</div><div class="stat-foot">Days with a slot starting at or after 5 PM</div></article>
+  </div>
+  <section class="panel"><div class="panel-head"><div><h3>Weekly availability overview</h3><p>Enable a day and manage one or more study windows.</p></div><span class="tag">MON — SUN</span></div><div id="availabilityDaysGrid" class="availability-days"></div></section>
+  <section class="panel"><div class="panel-head"><div><h3>Daily study hours</h3><p>Hours are recalculated whenever a slot changes.</p></div><span class="tag" id="availabilityTotalTag">0 HOURS / WEEK</span></div><div id="availabilityDailySummary" class="daily-summary"></div></section>
+  <div class="storage-foot"><span class="storage-dot"></span> Your weekly availability is saved in this browser using localStorage.</div>
+</section>
+<section class="view" id="history">
+  <div class="heading"><div><div class="eyebrow">CONSISTENCY BUILDS MOMENTUM</div><h1>Session History</h1><p>Track every planned session, record completed work and understand your study progress.</p></div><div class="actions"><button class="btn" id="exportBtn">↓ Export summary</button></div></div>
+  <div class="stats">
+    <article class="stat"><div class="stat-top">Total study time <span class="stat-icon">◷</span></div><div class="stat-value" id="historyTotalHours">0h</div><div class="stat-foot">Across all saved sessions</div></article>
+    <article class="stat"><div class="stat-top">Completed sessions <span class="stat-icon teal">✓</span></div><div class="stat-value" id="historyCompleted">0</div><div class="stat-foot">Marked as completed</div></article>
+    <article class="stat"><div class="stat-top">Pending sessions <span class="stat-icon amber">◷</span></div><div class="stat-value" id="historyPending">0</div><div class="stat-foot">Still to be completed</div></article>
+    <article class="stat"><div class="stat-top">Completion rate <span class="stat-icon purple">↗</span></div><div class="stat-value" id="historyRate">0%</div><div class="stat-foot">Completed out of all sessions</div></article>
+  </div>
+  <div class="grid-main">
+    <section class="panel">
+      <div class="panel-head"><div><h3>Study sessions</h3><p>Filter, complete, edit or remove your saved sessions.</p></div><span class="tag" id="historyCountTag">0 SESSIONS</span></div>
+      <div class="history-filters">
+        <select class="filter-select" id="historySubjectFilter" aria-label="Filter by subject"><option value="">All subjects</option></select>
+        <select class="filter-select" id="historyStatusFilter" aria-label="Filter by completion status"><option value="all">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option></select>
+        <input class="filter-select" id="historyDateFilter" type="date" aria-label="Filter by date">
+        <button class="btn" id="clearHistoryFilters" type="button">Clear filters</button>
+      </div>
+      <div class="history-wrap"><table class="history-table"><thead><tr><th>SUBJECT / SESSION</th><th>DATE & TIME</th><th>DURATION</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+      <div class="empty-hint" id="historyEmpty" hidden>No sessions match these filters. Generate a plan or adjust the filters.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Weekly progress</h3><p>Based on this week's saved sessions.</p></div></div>
+      <div class="analytics-big"><strong id="historyWeeklyRate">0%</strong><span id="historyWeeklyCount">0 of 0 sessions completed</span></div>
+      <div class="progress-line"><span id="historyWeeklyBar" style="width:0%"></span></div>
+      <div class="analytics-row"><span>Completed focus time</span><strong id="historyCompletedTime">0h</strong></div>
+      <div class="analytics-row"><span>Study consistency</span><strong id="historyConsistency">0 / 7 days</strong></div>
+      <div class="analytics-row"><span>Active study days</span><strong id="historyActiveDays">0</strong></div>
+    </section>
+  </div>
+  <div class="grid-main">
+    <section class="panel"><div class="panel-head"><div><h3>Subject-wise study time</h3><p>Total saved study time by subject.</p></div></div><div id="historySubjectChart" class="analytics-bars"></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Last 7 days</h3><p>Completed study time by day.</p></div></div><div id="historyWeeklyChart" class="analytics-week"></div></section>
+  </div>
+</section>
+<div class="footer-note">Study Planner · Local-first planner · Supabase authentication setup available</div>
+</main>
+</div>
+</div>
+
+<div class="modal-backdrop" id="subjectModal" aria-hidden="true">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+  <div class="modal-head"><div><div class="eyebrow">SUBJECT DETAILS</div><h2 id="subjectModalTitle">Add subject</h2></div><button class="icon-btn" type="button" data-close-modal="subjectModal" aria-label="Close">×</button></div>
+  <form id="subjectForm" novalidate>
+   <label class="form-label" for="subjectName">Subject name</label><input class="form-control" id="subjectName" maxlength="80" placeholder="e.g. Engineering Mathematics" required>
+   <label class="form-label" for="subjectDifficulty">Difficulty</label><select class="form-control" id="subjectDifficulty" required><option value="">Select difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+   <p class="form-error" id="subjectError" aria-live="polite"></p>
+   <div class="modal-actions"><button class="btn" type="button" data-close-modal="subjectModal">Cancel</button><button class="btn primary" type="submit">Save subject</button></div>
+  </form>
+ </section>
+</div>
+<div class="modal-backdrop" id="examModal" aria-hidden="true">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+  <div class="modal-head"><div><div class="eyebrow">EXAM DETAILS</div><h2 id="examModalTitle">Add examination</h2></div><button class="icon-btn" type="button" data-close-modal="examModal" aria-label="Close">×</button></div>
+  <form id="examForm" novalidate>
+   <label class="form-label" for="examSubject">Associated subject</label><select class="form-control" id="examSubject" required><option value="">Choose a subject</option></select>
+   <label class="form-label" for="examDate">Examination date</label><input class="form-control" id="examDate" type="date" required>
+   <p class="form-error" id="examError" aria-live="polite"></p>
+   <div class="modal-actions"><button class="btn" type="button" data-close-modal="examModal">Cancel</button><button class="btn primary" type="submit">Save examination</button></div>
+  </form>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="availabilityModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="availabilityModalTitle"><div class="modal-head"><div><h2 id="availabilityModalTitle">Add study time slot</h2><p>Choose a weekday and a valid start/end time.</p></div><button class="icon-btn" type="button" data-close-modal="availabilityModal" aria-label="Close">×</button></div><form id="availabilityForm" novalidate><label for="availabilityWeekday">Weekday</label><select id="availabilityWeekday" required><option value="">Choose a day</option><option value="Monday">Monday</option><option value="Tuesday">Tuesday</option><option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option><option value="Friday">Friday</option><option value="Saturday">Saturday</option><option value="Sunday">Sunday</option></select><div class="form-grid"><div><label for="availabilityStart">Start time</label><input id="availabilityStart" type="time" required></div><div><label for="availabilityEnd">End time</label><input id="availabilityEnd" type="time" required></div></div><p class="form-error" id="availabilityError" role="alert"></p><div class="modal-actions"><button class="btn" type="button" data-close-modal="availabilityModal">Cancel</button><button class="btn primary" type="submit">Save time slot</button></div></form></div></div>
+<div class="modal-backdrop" id="sessionModal" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle">
+    <div class="modal-head"><div><div class="eyebrow">STUDY SESSION</div><h2 id="sessionModalTitle">Add study session</h2><p>Choose a time that fits your saved availability.</p></div><button class="icon-btn" type="button" data-close-modal="sessionModal" aria-label="Close">×</button></div>
+    <form id="sessionForm" novalidate>
+      <label class="form-label" for="sessionSubject">Subject</label><select class="form-control" id="sessionSubject" required></select>
+      <label class="form-label" for="sessionDate">Date</label><input class="form-control" id="sessionDate" type="date" required>
+      <div class="form-grid"><div><label class="form-label" for="sessionStart">Start time</label><input class="form-control" id="sessionStart" type="time" required></div><div><label class="form-label" for="sessionEnd">End time</label><input class="form-control" id="sessionEnd" type="time" required></div></div>
+      <label class="form-label" for="sessionType">Session type</label><select class="form-control" id="sessionType"><option value="Learning">Learning</option><option value="Active Recall">Active Recall</option><option value="Practice">Practice</option><option value="Spaced Revision">Spaced Revision</option></select>
+      <p class="form-error" id="sessionError" role="alert"></p>
+      <div class="modal-actions"><button class="btn" type="button" data-close-modal="sessionModal">Cancel</button><button class="btn primary" type="submit">Save session</button></div>
+    </form>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="accountModal" aria-hidden="true">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+  <div class="modal-head"><div><div class="eyebrow">SUPABASE ACCOUNT</div><h2 id="accountModalTitle">Connect Study Planner</h2><p>Use your Supabase project URL and publishable/anon key.</p></div><button class="icon-btn" type="button" data-close-modal="accountModal" aria-label="Close">×</button></div>
+  <form id="supabaseConfigForm" novalidate>
+   <label class="form-label" for="supabaseUrl">Project URL</label><input class="form-control" id="supabaseUrl" type="url" placeholder="https://your-project.supabase.co" required>
+   <label class="form-label" for="supabaseAnonKey">Publishable / anon key</label><input class="form-control" id="supabaseAnonKey" type="password" placeholder="sb_publishable_... or anon key" required>
+   <div class="form-grid"><div><label class="form-label" for="authEmail">Email</label><input class="form-control" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label class="form-label" for="authPassword">Password</label><input class="form-control" id="authPassword" type="password" autocomplete="current-password" placeholder="Your password"></div></div>
+   <p class="form-error" id="accountError" role="alert"></p>
+   <div class="modal-actions"><button class="btn" type="button" id="signUpBtn">Create account</button><button class="btn primary" type="button" id="signInBtn">Sign in</button></div>
+   <div class="modal-actions"><button class="btn" type="button" id="signOutBtn">Sign out</button><button class="btn" type="button" id="testConnectionBtn">Test connection</button></div>
+   <p style="font-size:11px;color:var(--muted);line-height:1.5">Only use the public publishable/anon key here. Never paste a service-role key or database password. Account authentication is enabled when configured; cloud data sync still requires the supplied SQL schema to be applied.</p>
+  </form>
+ </section>
+</div>
+
+<div class="modal-backdrop" id="focusModal" aria-hidden="true">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="focusModalTitle">
+  <div class="modal-head"><div><div class="eyebrow">FOCUSED STUDY TIME</div><h2 id="focusModalTitle">Focus timer</h2><p>Work in a short, distraction-free study block.</p></div><button class="icon-btn" type="button" data-close-modal="focusModal" aria-label="Close">×</button></div>
+  <div class="focus-clock" id="focusClock">25:00</div><div class="focus-sub" id="focusTimerStatus">Ready when you are.</div>
+  <div class="focus-presets"><button type="button" data-focus-minutes="15">15 min</button><button type="button" data-focus-minutes="25" class="active">25 min</button><button type="button" data-focus-minutes="45">45 min</button></div>
+  <div class="focus-controls"><button class="btn primary" type="button" id="focusStartPause">Start</button><button class="btn" type="button" id="focusReset">Reset</button></div>
+ </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+// StudyFlow Phase 1 renderers and navigation.
+const pageTitles={weekly:"Weekly Plan",subjects:"Subjects & Exams",availability:"Availability",history:"Session History"};
+const navButtons=[...document.querySelectorAll("[data-page]")];
+function showPage(id){if(!pageTitles[id])return;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("topTitle").textContent=pageTitles[id];document.getElementById("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
+navButtons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+const toast=document.getElementById("toast");let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);}
+
+document.getElementById("addSessionBtn").addEventListener("click",()=>openSessionModal());
+
+// Functional focus timer (15/25/45 minute sessions).
+let focusDuration=25*60,focusRemaining=focusDuration,focusInterval=null;
+function renderFocusClock(){const m=Math.floor(focusRemaining/60),sec=focusRemaining%60;document.getElementById("focusClock").textContent=`${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;}
+function stopFocusTimer(){if(focusInterval){clearInterval(focusInterval);focusInterval=null;}}
+function resetFocusTimer(){stopFocusTimer();focusRemaining=focusDuration;renderFocusClock();document.getElementById("focusStartPause").textContent="Start";document.getElementById("focusTimerStatus").textContent="Ready when you are.";}
+function startFocusTimer(){if(focusInterval){stopFocusTimer();document.getElementById("focusStartPause").textContent="Resume";document.getElementById("focusTimerStatus").textContent="Paused — take your time.";return;}if(focusRemaining<=0)resetFocusTimer();document.getElementById("focusStartPause").textContent="Pause";document.getElementById("focusTimerStatus").textContent="Stay focused. You can pause any time.";focusInterval=setInterval(()=>{focusRemaining=Math.max(0,focusRemaining-1);renderFocusClock();if(focusRemaining===0){stopFocusTimer();document.getElementById("focusStartPause").textContent="Start again";document.getElementById("focusTimerStatus").textContent="Focus session complete. Great work!";notify("Focus session complete. Take a short break.");}},1000);}
+document.getElementById("focusBtn").addEventListener("click",()=>{resetFocusTimer();openModal("focusModal");});
+document.getElementById("focusStartPause").addEventListener("click",startFocusTimer);
+document.getElementById("focusReset").addEventListener("click",resetFocusTimer);
+document.querySelectorAll("[data-focus-minutes]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-focus-minutes]").forEach(x=>x.classList.toggle("active",x===button));focusDuration=Number(button.dataset.focusMinutes)*60;resetFocusTimer();}));
+document.querySelectorAll('[data-close-modal="focusModal"]').forEach(button=>button.addEventListener("click",()=>{stopFocusTimer();closeModal("focusModal");}));
+
+document.getElementById("exportBtn").addEventListener("click",()=>{if(typeof exportStudyHistory==="function")exportStudyHistory();else notify("History is loading. Try again.");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("sidebar").classList.remove("open");closeModal("subjectModal");closeModal("examModal");closeModal("availabilityModal");closeModal("sessionModal");stopFocusTimer();closeModal("focusModal");}});
+
+// Phase 2 — localStorage persistence and safe demo seed data.
+const SUBJECTS_KEY="studyflow_subjects_v1", EXAMS_KEY="studyflow_exams_v1", OWNER_ID="demo-owner";
+const seedSubjects=[
+ {id:"sub_math",owner_id:OWNER_ID,name:"Engineering Mathematics",difficulty:"Hard"},
+ {id:"sub_java",owner_id:OWNER_ID,name:"Programming in Java",difficulty:"Medium"},
+ {id:"sub_de",owner_id:OWNER_ID,name:"Digital Electronics",difficulty:"Medium"},
+ {id:"sub_cf",owner_id:OWNER_ID,name:"Computer Fundamentals",difficulty:"Easy"},
+ {id:"sub_comm",owner_id:OWNER_ID,name:"Communication Skills",difficulty:"Easy"}
+];
+const seedExams=[
+ {id:"exam_math",subject_id:"sub_math",date:"2026-12-17"},
+ {id:"exam_java",subject_id:"sub_java",date:"2026-12-21"},
+ {id:"exam_de",subject_id:"sub_de",date:"2026-12-26"}
+];
+function readStore(key,validator,seed){
+ try{
+  const raw=localStorage.getItem(key);
+  if(raw===null){localStorage.setItem(key,JSON.stringify(seed));return seed.slice();}
+  const parsed=JSON.parse(raw);
+  if(!Array.isArray(parsed))throw new Error("Stored value is not a list");
+  return parsed.filter(validator);
+ }catch(error){console.warn("StudyFlow storage read issue:",error);notify("Saved data could not be read. Starting with safe demo records.");try{localStorage.setItem(key,JSON.stringify(seed));}catch(e){console.warn("Storage unavailable:",e);}return seed.slice();}
+}
+const validSubject=x=>x&&typeof x.id==="string"&&typeof x.owner_id==="string"&&typeof x.name==="string"&&["Easy","Medium","Hard"].includes(x.difficulty);
+let subjects=readStore(SUBJECTS_KEY,validSubject,seedSubjects);
+let exams=readStore(EXAMS_KEY,x=>x&&typeof x.id==="string"&&typeof x.subject_id==="string"&&isValidDate(x.date),seedExams);
+function persist(){
+ try{localStorage.setItem(SUBJECTS_KEY,JSON.stringify(subjects));localStorage.setItem(EXAMS_KEY,JSON.stringify(exams));return true;}
+ catch(error){console.error("StudyFlow storage write issue:",error);notify("Could not save: browser storage may be unavailable or full.");return false;}
+}
+function makeId(prefix){return window.crypto&&crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+// Date-only values from <input type="date"> are always handled as YYYY-MM-DD.
+// Do not pass date-only or DD/MM/YYYY strings to Date(string): parsing can vary by locale/timezone.
+function dateParts(value){
+ if(typeof value!=="string")return null;
+ const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+ if(!match)return null;
+ return {year:Number(match[1]),month:Number(match[2]),day:Number(match[3])};
+}
+function isValidDate(value){
+ const parts=dateParts(value);if(!parts)return false;
+ const {year,month,day}=parts;
+ if(year<1||month<1||month>12||day<1)return false;
+ const leap=year%4===0&&(year%100!==0||year%400===0);
+ const monthDays=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ return day<=monthDays[month-1];
+}
+function todayISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function dateLabel(value){
+ const parts=dateParts(value);if(!parts||!isValidDate(value))return "Invalid date";
+ const date=new Date(Date.UTC(parts.year,parts.month-1,parts.day));
+ return new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(date);
+}
+function daysUntil(value){
+ const target=dateParts(value),today=dateParts(todayISO());
+ if(!target||!today)return 0;
+ const targetDay=Date.UTC(target.year,target.month-1,target.day)/86400000;
+ const todayDay=Date.UTC(today.year,today.month-1,today.day)/86400000;
+ return targetDay-todayDay;
+}
+function subjectById(id){return subjects.find(s=>s.id===id);}
+function renderSubjects(){
+ const q=document.getElementById("subjectSearch").value.trim().toLowerCase(),filter=document.getElementById("difficultyFilter").value;
+ const filtered=subjects.filter(s=>s.name.toLowerCase().includes(q)&&(filter==="all"||s.difficulty===filter));
+ document.getElementById("subjectList").innerHTML=filtered.map(s=>`<div class="subject-row"><span class="subject-symbol">▤</span><div class="subject-meta"><strong>${escapeHTML(s.name)}</strong><small>${exams.filter(e=>e.subject_id===s.id).length} linked examination(s)</small></div><span class="difficulty ${s.difficulty.toLowerCase()}">${s.difficulty}</span><div class="subject-actions"><button class="mini-action" data-edit-subject="${escapeHTML(s.id)}">Edit</button><button class="mini-action delete" data-delete-subject="${escapeHTML(s.id)}">Delete</button></div></div>`).join("");
+ document.getElementById("subjectEmpty").hidden=filtered.length!==0;
+ document.getElementById("subjectCountTag").textContent=`${subjects.length} SUBJECT${subjects.length===1?"":"S"}`;
+ document.getElementById("statSubjects").textContent=subjects.length;document.getElementById("subjectTotalValue").textContent=subjects.length;
+ document.getElementById("statHigh").textContent=subjects.filter(s=>s.difficulty==="Hard").length;
+ const score={Easy:1,Medium:2,Hard:3},avg=subjects.length?subjects.reduce((n,s)=>n+score[s.difficulty],0)/subjects.length:0;
+ document.getElementById("statDifficulty").textContent=!subjects.length?"—":avg<1.5?"Easy":avg<2.5?"Medium":"Hard";
+ document.getElementById("examSubject").innerHTML='<option value="">Choose a subject</option>'+subjects.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("");
+}
+function renderExams(){
+ exams=exams.filter(e=>subjectById(e.subject_id)&&isValidDate(e.date));
+ exams.sort((a,b)=>a.date.localeCompare(b.date));
+ const today=todayISO(),upcoming=exams.filter(e=>e.date>=today);
+ document.getElementById("statExams").textContent=upcoming.length;document.getElementById("upcomingExamValue").textContent=upcoming.length;
+ document.getElementById("examList").innerHTML=exams.map(e=>{
+  const sub=subjectById(e.subject_id),days=daysUntil(e.date),past=days<0,soon=days>=0&&days<=7;
+  const remaining=past?`${Math.abs(days)} day(s) ago`:days===0?"Today":days===1?"Tomorrow":`${days} days left`;
+  return `<div class="exam-card ${soon?"soon":""} ${past?"past":""}"><span class="exam-symbol">▣</span><div class="exam-info"><strong>${escapeHTML(sub.name)}</strong><small>${dateLabel(e.date)}</small></div><span class="exam-countdown">${remaining}</span><div class="subject-actions"><button class="mini-action" data-edit-exam="${escapeHTML(e.id)}">Edit</button><button class="mini-action delete" data-delete-exam="${escapeHTML(e.id)}">Delete</button></div></div>`;
+ }).join("");
+ document.getElementById("examEmpty").hidden=exams.length!==0;
+}
+function renderAll(){renderSubjects();renderExams();}
+function openModal(id){const el=document.getElementById(id);el.classList.add("open");el.setAttribute("aria-hidden","false");const first=el.querySelector("input,select");if(first)first.focus();}
+function closeModal(id){const el=document.getElementById(id);if(!el)return;el.classList.remove("open");el.setAttribute("aria-hidden","true");}
+document.querySelectorAll("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.closeModal)));
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",e=>{if(e.target===backdrop){if(backdrop.id==="focusModal")stopFocusTimer();closeModal(backdrop.id);}}));
+
+let editingSubjectId=null,editingExamId=null;
+function startAddSubject(){editingSubjectId=null;document.getElementById("subjectForm").reset();document.getElementById("subjectModalTitle").textContent="Add subject";document.getElementById("subjectError").textContent="";openModal("subjectModal");}
+function startEditSubject(id){const s=subjectById(id);if(!s)return;editingSubjectId=id;document.getElementById("subjectName").value=s.name;document.getElementById("subjectDifficulty").value=s.difficulty;document.getElementById("subjectModalTitle").textContent="Edit subject";document.getElementById("subjectError").textContent="";openModal("subjectModal");}
+function startAddExam(){if(!subjects.length){notify("Add a subject before creating an examination.");return;}editingExamId=null;document.getElementById("examForm").reset();document.getElementById("examModalTitle").textContent="Add examination";document.getElementById("examError").textContent="";document.getElementById("examDate").min=todayISO();openModal("examModal");}
+function startEditExam(id){const e=exams.find(x=>x.id===id);if(!e)return;editingExamId=id;document.getElementById("examSubject").value=e.subject_id;document.getElementById("examDate").value=e.date;document.getElementById("examDate").removeAttribute("min");document.getElementById("examModalTitle").textContent="Edit examination";document.getElementById("examError").textContent="";openModal("examModal");}
+document.getElementById("addSubjectBtn").addEventListener("click",startAddSubject);
+document.getElementById("addExamBtn").addEventListener("click",startAddExam);
+document.getElementById("addExamBtn2").addEventListener("click",startAddExam);
+document.getElementById("subjectSearch").addEventListener("input",renderSubjects);
+document.getElementById("difficultyFilter").addEventListener("change",renderSubjects);
+document.getElementById("subjectList").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-subject]"),del=e.target.closest("[data-delete-subject]");
+ if(edit)startEditSubject(edit.dataset.editSubject);
+ if(del){const id=del.dataset.deleteSubject,s=subjectById(id);if(s&&confirm(`Delete "${s.name}" and its linked examinations?`)){subjects=subjects.filter(x=>x.id!==id);exams=exams.filter(x=>x.subject_id!==id);if(persist()){if(typeof reconcileSessionsWithAvailability==="function")reconcileSessionsWithAvailability();renderAll();notify("Subject, linked examinations and related planned sessions deleted.");}}}
+});
+document.getElementById("examList").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-exam]"),del=e.target.closest("[data-delete-exam]");
+ if(edit)startEditExam(edit.dataset.editExam);
+ if(del){const id=del.dataset.deleteExam;if(confirm("Delete this examination?")){exams=exams.filter(x=>x.id!==id);if(persist()){renderAll();notify("Examination deleted.");}}}
+});
+document.getElementById("subjectForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=document.getElementById("subjectName").value.trim(),difficulty=document.getElementById("subjectDifficulty").value,error=document.getElementById("subjectError");
+ if(!name){error.textContent="Please enter a subject name.";return;}
+ if(!["Easy","Medium","Hard"].includes(difficulty)){error.textContent="Please select a valid difficulty.";return;}
+ if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase()&&s.id!==editingSubjectId)){error.textContent="A subject with this name already exists.";return;}
+ if(editingSubjectId){const s=subjectById(editingSubjectId);if(!s)return;s.name=name;s.difficulty=difficulty;}
+ else subjects.push({id:makeId("sub"),owner_id:OWNER_ID,name,difficulty});
+ if(persist()){closeModal("subjectModal");renderAll();notify(editingSubjectId?"Subject updated successfully.":"Subject added successfully.");}
+});
+document.getElementById("examForm").addEventListener("submit",e=>{
+ e.preventDefault();const subjectId=document.getElementById("examSubject").value,date=document.getElementById("examDate").value,error=document.getElementById("examError");
+ if(!subjectById(subjectId)){error.textContent="Please choose an existing subject.";return;}
+ // The browser's date input value is ISO (YYYY-MM-DD), regardless of how it is displayed locally.
+ if(!isValidDate(date)){error.textContent="Please enter a valid examination date.";return;}
+ if(!editingExamId&&date<todayISO()){error.textContent="Please choose today or a future examination date.";return;}
+ if(exams.some(x=>x.subject_id===subjectId&&x.date===date&&x.id!==editingExamId)){error.textContent="An examination for this subject already exists on that date.";return;}
+ if(editingExamId){const exam=exams.find(x=>x.id===editingExamId);if(!exam)return;exam.subject_id=subjectId;exam.date=date;}
+ else exams.push({id:makeId("exam"),subject_id:subjectId,date});
+ if(persist()){closeModal("examModal");renderAll();notify(editingExamId?"Examination updated successfully.":"Examination added successfully.");}
+});
+// Phase 3 — weekly availability management.
+const AVAILABILITY_KEY="studyflow_availability_v1";
+const WEEKDAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const availabilitySeed=[
+ {owner_id:OWNER_ID,weekday:"Monday",start:"07:00",end:"09:00"},{owner_id:OWNER_ID,weekday:"Monday",start:"17:00",end:"19:00"},
+ {owner_id:OWNER_ID,weekday:"Tuesday",start:"08:00",end:"10:00"},{owner_id:OWNER_ID,weekday:"Tuesday",start:"16:00",end:"18:00"},
+ {owner_id:OWNER_ID,weekday:"Wednesday",start:"07:30",end:"09:30"},{owner_id:OWNER_ID,weekday:"Wednesday",start:"18:00",end:"20:00"},
+ {owner_id:OWNER_ID,weekday:"Thursday",start:"08:00",end:"10:00"},{owner_id:OWNER_ID,weekday:"Thursday",start:"17:00",end:"19:00"},
+ {owner_id:OWNER_ID,weekday:"Friday",start:"07:00",end:"08:30"},{owner_id:OWNER_ID,weekday:"Friday",start:"16:30",end:"18:00"},
+ {owner_id:OWNER_ID,weekday:"Saturday",start:"10:00",end:"13:00"},{owner_id:OWNER_ID,weekday:"Saturday",start:"17:00",end:"19:00"},
+ {owner_id:OWNER_ID,weekday:"Sunday",start:"09:00",end:"11:00"},{owner_id:OWNER_ID,weekday:"Sunday",start:"16:00",end:"18:00"}
+];
+function validAvailabilityRecord(x){return x&&x.owner_id===OWNER_ID&&WEEKDAYS.includes(x.weekday)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.start)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.end)&&x.start<x.end;}
+function readAvailability(){try{const raw=localStorage.getItem(AVAILABILITY_KEY);if(raw===null){localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilitySeed));return availabilitySeed.map(x=>({...x}));}const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw new Error("Availability must be a list");return parsed.filter(validAvailabilityRecord).map(x=>({...x}));}catch(err){console.warn("Availability storage issue:",err);notify("Availability data could not be read. Demo schedule restored.");try{localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilitySeed));}catch(e){}return availabilitySeed.map(x=>({...x}));}}
+let availabilityRecords=readAvailability(),editingAvailabilityIndex=null;
+function saveAvailability(){try{localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilityRecords));if(typeof plannedSessions!=="undefined"&&typeof reconcileSessionsWithAvailability==="function")reconcileSessionsWithAvailability();return true;}catch(err){console.error(err);notify("Could not save availability. Check browser storage.");return false;}}
+function minutes(time){const [h,m]=time.split(":").map(Number);return h*60+m;}
+function hoursForDay(day){return availabilityRecords.filter(x=>x.weekday===day).reduce((sum,x)=>sum+(minutes(x.end)-minutes(x.start))/60,0);}
+function fmtTime(time){const [h,m]=time.split(":").map(Number);const suffix=h>=12?"PM":"AM",hour=h%12||12;return `${hour}:${String(m).padStart(2,"0")} ${suffix}`;}
+function fmtHours(value){return `${Number(value.toFixed(2))}h`;}
+function renderAvailability(){
+ const grid=document.getElementById("availabilityDaysGrid");
+ grid.innerHTML=WEEKDAYS.map(day=>{const slots=availabilityRecords.filter(x=>x.weekday===day).sort((a,b)=>a.start.localeCompare(b.start));const enabled=slots.length>0;return `<article class="availability-day-card ${enabled?"":"day-disabled"}"><div class="availability-day-head"><strong>${day}</strong><label class="day-toggle"><input type="checkbox" data-day-toggle="${day}" ${enabled?"checked":""}> Enabled</label></div><div class="slot-list">${slots.map(x=>`<div class="slot-item"><span class="slot-time">${fmtTime(x.start)} – ${fmtTime(x.end)}</span><div class="slot-actions"><button class="mini-action" data-edit-slot="${availabilityRecords.indexOf(x)}">Edit</button><button class="mini-action delete" data-delete-slot="${availabilityRecords.indexOf(x)}">Delete</button></div></div>`).join("")}</div><button class="availability-add-inline" data-add-day="${day}">＋ Add time slot</button></article>`;}).join("");
+ const dayHours=WEEKDAYS.map(day=>hoursForDay(day)),total=dayHours.reduce((a,b)=>a+b,0),active=dayHours.filter(h=>h>0).length;
+ document.getElementById("availabilityDays").textContent=`${active} / 7`;document.getElementById("availabilityWeekly").textContent=fmtHours(total);document.getElementById("availabilityMorning").textContent=`${WEEKDAYS.filter(day=>availabilityRecords.some(x=>x.weekday===day&&minutes(x.start)<720)).length} days`;document.getElementById("availabilityEvening").textContent=`${WEEKDAYS.filter(day=>availabilityRecords.some(x=>x.weekday===day&&minutes(x.start)>=1020)).length} days`;
+ document.getElementById("availabilityTotalTag").textContent=`${fmtHours(total).toUpperCase()} / WEEK`;
+ document.getElementById("availabilityDailySummary").innerHTML=WEEKDAYS.map((day,i)=>`<div class="daily-summary-item"><strong>${day.slice(0,3)}</strong><span>${fmtHours(dayHours[i])}</span><small>${availabilityRecords.filter(x=>x.weekday===day).length} slot(s)</small></div>`).join("");
+ document.getElementById("statHours").textContent=fmtHours(total);
+}
+function openAvailabilityModal(day="",index=null){editingAvailabilityIndex=index;const form=document.getElementById("availabilityForm");form.reset();document.getElementById("availabilityError").textContent="";document.getElementById("availabilityModalTitle").textContent=index===null?"Add study time slot":"Edit study time slot";if(index!==null){const record=availabilityRecords[index];if(!record)return;document.getElementById("availabilityWeekday").value=record.weekday;document.getElementById("availabilityStart").value=record.start;document.getElementById("availabilityEnd").value=record.end;}else if(day){document.getElementById("availabilityWeekday").value=day;}openModal("availabilityModal");}
+document.getElementById("addAvailabilityBtn").addEventListener("click",()=>openAvailabilityModal());
+document.getElementById("availabilityDaysGrid").addEventListener("click",e=>{const add=e.target.closest("[data-add-day]"),edit=e.target.closest("[data-edit-slot]"),del=e.target.closest("[data-delete-slot]");if(add)openAvailabilityModal(add.dataset.addDay);if(edit)openAvailabilityModal("",Number(edit.dataset.editSlot));if(del){const index=Number(del.dataset.deleteSlot);if(!Number.isInteger(index)||!availabilityRecords[index])return;if(confirm("Delete this study time slot?")){availabilityRecords.splice(index,1);if(saveAvailability()){renderAvailability();notify("Availability slot deleted.");}}}});
+document.getElementById("availabilityDaysGrid").addEventListener("change",e=>{const toggle=e.target.closest("[data-day-toggle]");if(!toggle)return;const day=toggle.dataset.dayToggle;if(!toggle.checked){if(confirm(`Disable ${day} and remove all its study slots?`)){availabilityRecords=availabilityRecords.filter(x=>x.weekday!==day);if(saveAvailability()){renderAvailability();notify(`${day} disabled.`);}}else toggle.checked=true;}else{renderAvailability();openAvailabilityModal(day);}});
+document.getElementById("availabilityForm").addEventListener("submit",e=>{e.preventDefault();const weekday=document.getElementById("availabilityWeekday").value,start=document.getElementById("availabilityStart").value,end=document.getElementById("availabilityEnd").value,error=document.getElementById("availabilityError");if(!WEEKDAYS.includes(weekday)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)){error.textContent="Choose a weekday and valid start and end times.";return;}if(start>=end){error.textContent="End time must be later than start time.";return;}const overlap=availabilityRecords.some((x,i)=>i!==editingAvailabilityIndex&&x.weekday===weekday&&start<x.end&&end>x.start);if(overlap){error.textContent="This time overlaps another slot on the selected day.";return;}const record={owner_id:OWNER_ID,weekday,start,end};if(editingAvailabilityIndex!==null){availabilityRecords[editingAvailabilityIndex]=record;}else availabilityRecords.push(record);availabilityRecords.sort((a,b)=>WEEKDAYS.indexOf(a.weekday)-WEEKDAYS.indexOf(b.weekday)||a.start.localeCompare(b.start));if(saveAvailability()){closeModal("availabilityModal");renderAvailability();notify(editingAvailabilityIndex!==null?"Availability slot updated.":"Availability slot added.");editingAvailabilityIndex=null;}});
+document.querySelectorAll('[data-close-modal="availabilityModal"]').forEach(b=>b.addEventListener("click",()=>closeModal("availabilityModal")));
+document.getElementById("availabilityModal").addEventListener("click",e=>{if(e.target.id==="availabilityModal")closeModal("availabilityModal");});
+renderAvailability();
+renderAll();
+
+// ============================================================================
+// PHASE 4 — INTELLIGENT SCHEDULING ENGINE
+// Storage record: {id, owner_id, subject_id, date, start, end, type, generated}
+// Dates are stored as YYYY-MM-DD; time values are 24-hour HH:MM strings.
+// ============================================================================
+const SESSIONS_KEY="studyflow_sessions_v1";
+const SESSION_TYPES=["Learning","Active Recall","Practice","Spaced Revision"];
+function validSessionRecord(x){
+  return x&&typeof x.id==="string"&&x.owner_id===OWNER_ID&&typeof x.subject_id==="string"&&
+    !!subjectById(x.subject_id)&&isValidDate(x.date)&&
+    /^([01]\d|2[0-3]):[0-5]\d$/.test(x.start)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.end)&&
+    x.start<x.end&&SESSION_TYPES.includes(x.type);
+}
+function readSessions(){
+  try{
+    const raw=localStorage.getItem(SESSIONS_KEY);
+    if(raw===null){localStorage.setItem(SESSIONS_KEY,"[]");return [];}
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed))throw new Error("Sessions must be a list");
+    return parsed.filter(validSessionRecord).map(x=>({...x,generated:x.generated===true,completed:x.completed===true}));
+  }catch(error){
+    console.warn("Session storage read issue:",error);
+    notify("Planned sessions could not be read. A clean session list was started.");
+    try{localStorage.setItem(SESSIONS_KEY,"[]");}catch(e){}
+    return [];
+  }
+}
+let plannedSessions=readSessions(),editingSessionId=null,selectedWeekStart=null;
+function saveSessions(){
+  try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(plannedSessions));return true;}
+  catch(error){console.error("Session storage write issue:",error);notify("Could not save sessions. Check browser storage.");return false;}
+}
+function parseISODate(value){
+  const p=dateParts(value);if(!p||!isValidDate(value))return null;
+  return new Date(Date.UTC(p.year,p.month-1,p.day));
+}
+function isoFromUTCDate(date){
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,"0")}-${String(date.getUTCDate()).padStart(2,"0")}`;
+}
+function addDaysISO(value,days){
+  const d=parseISODate(value);if(!d)return "";
+  d.setUTCDate(d.getUTCDate()+days);return isoFromUTCDate(d);
+}
+function mondayOf(value){
+  const d=parseISODate(value)||parseISODate(todayISO());
+  const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return isoFromUTCDate(d);
+}
+function weekdayForISO(value){
+  const d=parseISODate(value);return d?WEEKDAYS[(d.getUTCDay()+6)%7]:"";
+}
+function displayISO(value){
+  const p=dateParts(value);if(!p)return value;
+  return new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(p.year,p.month-1,p.day)));
+}
+function durationMinutes(start,end){return minutes(end)-minutes(start);}
+function sessionDuration(session){return durationMinutes(session.start,session.end);}
+function sessionConflict(date,start,end,ignoreId=null){
+  return plannedSessions.some(s=>s.date===date&&s.id!==ignoreId&&start<s.end&&end>s.start);
+}
+function isInsideAvailability(date,start,end){
+  const day=weekdayForISO(date);
+  return availabilityRecords.some(slot=>slot.weekday===day&&start>=slot.start&&end<=slot.end);
+}
+function selectedWeekDates(){
+  return Array.from({length:7},(_,i)=>addDaysISO(selectedWeekStart,i));
+}
+function sessionsForSelectedWeek(){
+  const dates=selectedWeekDates();
+  return plannedSessions.filter(s=>dates.includes(s.date)).sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+}
+function subjectName(id){return subjectById(id)?.name||"Unknown subject";}
+function typeClass(type){return type.toLowerCase().replace(/\s+/g,"-");}
+function renderSessionSubjectOptions(){
+  const select=document.getElementById("sessionSubject");
+  const prior=select.value;
+  select.innerHTML='<option value="">Choose a subject</option>'+subjects.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("");
+  if(subjects.some(s=>s.id===prior))select.value=prior;
+}
+function renderWeekLabel(){
+  const dates=selectedWeekDates(),first=displayISO(dates[0]),last=displayISO(dates[6]);
+  document.getElementById("weekLabel").textContent=`${first} – ${last}`;
+  document.getElementById("calendarWeekTag").textContent="7 DAYS";
+}
+function renderCalendar(){
+  const dates=selectedWeekDates(),today=todayISO();
+  document.getElementById("calendar").innerHTML=dates.map((date,index)=>{
+    const day=weekdayForISO(date),items=plannedSessions.filter(s=>s.date===date).sort((a,b)=>a.start.localeCompare(b.start));
+    const chips=items.map(s=>`<span class="session-chip ${typeClass(s.type)}"><b>${fmtTime(s.start)} – ${fmtTime(s.end)}</b>${escapeHTML(subjectName(s.subject_id))}<span class="session-meta">${escapeHTML(s.type)} · ${Math.round(sessionDuration(s))} min</span></span>`).join("");
+    return `<div class="calendar-day ${date===today?"today":date<today?"past-day":""}"><div class="day-name">${day.slice(0,3)}</div><div class="day-date">${date.slice(8,10)}</div>${chips||'<div class="empty-hint">No sessions</div>'}</div>`;
+  }).join("");
+  renderWeekLabel();
+}
+function renderDistribution(){
+  const totals=new Map();
+  sessionsForSelectedWeek().forEach(s=>totals.set(s.subject_id,(totals.get(s.subject_id)||0)+sessionDuration(s)));
+  const entries=[...totals.entries()].sort((a,b)=>b[1]-a[1]),sum=entries.reduce((n,x)=>n+x[1],0);
+  document.getElementById("subjectDistribution").innerHTML=entries.length?entries.map(([id,value])=>`<div class="distribution-row"><strong>${escapeHTML(subjectName(id))}</strong><div class="distribution-track"><span style="width:${sum?value/sum*100:0}%"></span></div><small>${(value/60).toFixed(1)}h</small></div>`).join(""):'<div class="empty-hint">No study time allocated in this week yet.</div>';
+}
+function renderSessionList(){
+  const list=sessionsForSelectedWeek();
+  document.getElementById("plannedSessionList").innerHTML=list.length?list.map(s=>`<div class="planned-session"><div class="planned-session-time">${displayISO(s.date)}<br>${fmtTime(s.start)}–${fmtTime(s.end)}</div><div class="planned-session-info"><strong>${escapeHTML(subjectName(s.subject_id))}</strong><small>${Math.round(sessionDuration(s))} minutes · ${s.generated?"Auto-generated":"Manually planned"}</small></div><span class="session-type ${typeClass(s.type)}">${escapeHTML(s.type)}</span><div class="session-actions-list"><button type="button" data-edit-session="${escapeHTML(s.id)}">Edit</button><button type="button" class="delete" data-delete-session="${escapeHTML(s.id)}">Delete</button></div></div>`).join(""):'<div class="empty-hint">No planned sessions in this week. Generate a plan or add a session.</div>';
+}
+function renderTodaySessions(){
+  const today=plannedSessions.filter(s=>s.date===todayISO()).sort((a,b)=>a.start.localeCompare(b.start));
+  document.getElementById("todaySessionsList").innerHTML=today.length?today.map(s=>`<div class="task"><span class="task-dot ${s.type==="Practice"?"amber":s.type==="Active Recall"?"teal":""}"></span><div class="task-info"><strong>${escapeHTML(subjectName(s.subject_id))}</strong><small>${escapeHTML(s.type)} · ${sessionDuration(s)} min</small></div><span class="task-time">${fmtTime(s.start)}</span></div>`).join(""):'<div class="empty-hint">No sessions planned for today.</div>';
+}
+function renderWeeklyBars(){
+  const dates=selectedWeekDates(),hours=dates.map(date=>plannedSessions.filter(s=>s.date===date).reduce((n,s)=>n+sessionDuration(s)/60,0));
+  const max=Math.max(1,...hours);
+  document.querySelector(".week-bars").innerHTML=dates.map((date,i)=>`<div class="day-bar"><div class="bar-track"><div class="bar-fill" style="height:${Math.max(0,hours[i]/max*100)}%"></div></div><small>${weekdayForISO(date).slice(0,3)}</small></div>`).join("");
+  const total=hours.reduce((a,b)=>a+b,0);
+  document.getElementById("statHours").textContent=fmtHours(total);
+  const goal=24,percent=Math.min(100,total/goal*100);
+  const goalPanel=document.querySelector(".week-summary-grid")?.previousElementSibling;
+  // Existing weekly-goal panel remains intact; update its progress only if present.
+  const progress=document.querySelector("#weekly .progress-line span");
+  if(progress)progress.style.width=`${percent}%`;
+}
+function reconcileSessionsWithAvailability(){
+  const before=plannedSessions.length;
+  plannedSessions=plannedSessions.filter(s=>validSessionRecord(s)&&isInsideAvailability(s.date,s.start,s.end));
+  const ordered=[...plannedSessions].sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+  const conflicts=new Set();
+  for(let i=1;i<ordered.length;i++){
+    const prior=ordered[i-1],current=ordered[i];
+    if(prior.date===current.date&&current.start<prior.end)conflicts.add(current.id);
+  }
+  if(conflicts.size)plannedSessions=plannedSessions.filter(s=>!conflicts.has(s.id));
+  if(plannedSessions.length!==before){saveSessions();renderScheduler();notify("Some planned sessions were removed because availability or subject records changed.");}
+}
+function renderScheduler(){
+  renderSessionSubjectOptions();renderCalendar();renderDistribution();renderSessionList();renderTodaySessions();renderWeeklyBars();
+}
+function openSessionModal(session=null){
+  if(!subjects.length){notify("Add a subject before creating a study session.");return;}
+  editingSessionId=session?.id||null;
+  const form=document.getElementById("sessionForm");form.reset();
+  document.getElementById("sessionError").textContent="";
+  document.getElementById("sessionModalTitle").textContent=session?"Edit study session":"Add study session";
+  renderSessionSubjectOptions();
+  if(session){
+    document.getElementById("sessionDate").removeAttribute("min");
+    document.getElementById("sessionSubject").value=session.subject_id;
+    document.getElementById("sessionDate").value=session.date;
+    document.getElementById("sessionStart").value=session.start;
+    document.getElementById("sessionEnd").value=session.end;
+    document.getElementById("sessionType").value=session.type;
+  }else{
+    document.getElementById("sessionDate").value=todayISO()>selectedWeekStart?todayISO():selectedWeekStart;
+    document.getElementById("sessionDate").min=todayISO();
+  }
+  openModal("sessionModal");
+}
+function sessionSaveHandler(event){
+  event.preventDefault();
+  const subjectId=document.getElementById("sessionSubject").value,date=document.getElementById("sessionDate").value;
+  const start=document.getElementById("sessionStart").value,end=document.getElementById("sessionEnd").value;
+  const type=document.getElementById("sessionType").value,error=document.getElementById("sessionError");
+  const existing=editingSessionId?plannedSessions.find(s=>s.id===editingSessionId):null;
+  if(!subjectById(subjectId)){error.textContent="Choose an existing subject.";return;}
+  if(!isValidDate(date)||(!existing&&date<todayISO())){error.textContent="Choose today or a valid future date for a new session.";return;}
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)||start>=end){error.textContent="Enter a valid time range; end must be later than start.";return;}
+  if(!SESSION_TYPES.includes(type)){error.textContent="Choose a valid session type.";return;}
+  if(!isInsideAvailability(date,start,end)){error.textContent="This session must fit completely inside one of your saved availability slots.";return;}
+  if(sessionConflict(date,start,end,editingSessionId)){error.textContent="This session overlaps another planned session.";return;}
+  if(existing){Object.assign(existing,{subject_id:subjectId,date,start,end,type,generated:false});}
+  else plannedSessions.push({id:makeId("session"),owner_id:OWNER_ID,subject_id:subjectId,date,start,end,type,generated:false,completed:false});
+  if(saveSessions()){closeModal("sessionModal");selectedWeekStart=mondayOf(date);renderScheduler();notify(existing?"Study session updated.":"Study session added.");}
+}
+document.getElementById("sessionForm").addEventListener("submit",sessionSaveHandler);
+document.getElementById("addPlannedSessionBtn").addEventListener("click",()=>openSessionModal());
+document.getElementById("sessionModal").addEventListener("click",e=>{if(e.target.id==="sessionModal")closeModal("sessionModal");});
+document.querySelectorAll('[data-close-modal="sessionModal"]').forEach(b=>b.addEventListener("click",()=>closeModal("sessionModal")));
+document.getElementById("plannedSessionList").addEventListener("click",e=>{
+  const edit=e.target.closest("[data-edit-session]"),del=e.target.closest("[data-delete-session]");
+  if(edit){const s=plannedSessions.find(x=>x.id===edit.dataset.editSession);if(s)openSessionModal(s);}
+  if(del){const id=del.dataset.deleteSession;if(confirm("Delete this planned session?")){plannedSessions=plannedSessions.filter(s=>s.id!==id);if(saveSessions()){renderScheduler();notify("Planned session deleted.");}}}
+});
+document.getElementById("prevWeekBtn").addEventListener("click",()=>{selectedWeekStart=addDaysISO(selectedWeekStart,-7);renderScheduler();});
+document.getElementById("nextWeekBtn").addEventListener("click",()=>{selectedWeekStart=addDaysISO(selectedWeekStart,7);renderScheduler();});
+document.getElementById("todayBtn").addEventListener("click",()=>{selectedWeekStart=mondayOf(todayISO());renderScheduler();notify("Showing the current week.");});
+document.getElementById("revisionIntervals").addEventListener("change",()=>notify("Revision intervals updated for the next generated plan."));
+
+function subjectPriority(subject,weekEnd){
+  const exam=exams.filter(e=>e.subject_id===subject.id&&e.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const days=exam?Math.max(0,daysUntil(exam.date)):30;
+  const urgency=exam?1+Math.max(0,21-days)/7:0.55;
+  const difficulty={Easy:1,Medium:1.25,Hard:1.6}[subject.difficulty]||1;
+  return urgency*difficulty;
+}
+function overlapsAny(date,start,end,records){
+  return records.some(s=>s.date===date&&start<s.end&&end>s.start);
+}
+function buildAvailabilityWindows(weekStart){
+  const today=todayISO(),windows=[];
+  for(let offset=0;offset<7;offset++){
+    const date=addDaysISO(weekStart,offset);
+    if(date<today)continue;
+    const weekday=weekdayForISO(date);
+    availabilityRecords.filter(a=>a.weekday===weekday).sort((a,b)=>a.start.localeCompare(b.start)).forEach(a=>{
+      windows.push({date,start:minutes(a.start),end:minutes(a.end)});
+    });
+  }
+  return windows;
+}
+function generateWeeklyPlan(regenerate=false){
+  const dates=Array.from({length:7},(_,i)=>addDaysISO(selectedWeekStart,i));
+  if(!subjects.length){notify("Cannot generate a plan: add at least one subject first.");return;}
+  if(!availabilityRecords.length){notify("Cannot generate a plan: add available study time in Availability first.");return;}
+
+  const existingGenerated=plannedSessions.some(s=>dates.includes(s.date)&&s.generated);
+  if(existingGenerated&&!regenerate){
+    notify("A plan already exists for this week. Choose Regenerate to create a different timetable.");
+    return;
+  }
+
+  // Keep manual sessions, but replace only generated sessions in the selected week.
+  const originalSessions=plannedSessions.slice();
+  if(regenerate)plannedSessions=plannedSessions.filter(s=>!(dates.includes(s.date)&&s.generated));
+
+  const windows=buildAvailabilityWindows(selectedWeekStart);
+  if(!windows.length){
+    plannedSessions=originalSessions;
+    notify("No future availability remains in this selected week. Choose another week or update Availability.");
+    return;
+  }
+
+  const blocked=plannedSessions.filter(s=>dates.includes(s.date));
+  const intervalValues=document.getElementById("revisionIntervals").value.split(",").map(Number).filter(n=>Number.isInteger(n)&&n>0);
+  const intervals=intervalValues.length===3?intervalValues:[1,3,6];
+  const today=todayISO();
+  const baseOffset=Math.max(0,dates.indexOf(today));
+  const subjectStats=subjects.map(subject=>({
+    subject,
+    priority:subjectPriority(subject,dates[6]),
+    allocated:0,
+    firstDate:null,
+    lastDate:null
+  }));
+
+  // A fresh randomized tie-breaker makes Regenerate explore alternate valid placements.
+  // The primary ranking remains exam urgency + difficulty + fair distribution.
+  const tieBreak=new Map(subjectStats.map(s=>[s.subject.id,Math.random()]));
+  const slots=[];
+  windows.forEach(window=>{
+    // Split each availability window into 50-minute blocks with a 10-minute buffer.
+    for(let cursor=window.start;cursor+50<=window.end;cursor+=60){
+      const start=`${String(Math.floor(cursor/60)).padStart(2,"0")}:${String(cursor%60).padStart(2,"0")}`;
+      const endMinutes=cursor+50;
+      const end=`${String(Math.floor(endMinutes/60)).padStart(2,"0")}:${String(endMinutes%60).padStart(2,"0")}`;
+      slots.push({date:window.date,dayOffset:dates.indexOf(window.date),start,end});
+    }
+  });
+
+  // Spread candidate slots across the week before filling any one day heavily.
+  const dayCounts=new Map();
+  let created=0,minutesCreated=0;
+  const firstTasks=subjectStats.map(stat=>({stat,type:"Learning",dueOffset:baseOffset,priority:stat.priority}));
+  const revisionTasks=[];
+  let pendingTasks=firstTasks.slice();
+
+  slots.sort((a,b)=>a.dayOffset-b.dayOffset||a.start.localeCompare(b.start));
+  // Rotate the starting weekday on regeneration when multiple days are available.
+  const availableDays=[...new Set(slots.map(s=>s.dayOffset))];
+  if(regenerate&&availableDays.length>1){
+    const shift=1+Math.floor(Math.random()*(availableDays.length-1));
+    const rank=new Map(availableDays.map((d,i)=>[d,availableDays[(i+shift)%availableDays.length]]));
+    slots.sort((a,b)=>(rank.get(a.dayOffset)-rank.get(b.dayOffset))||a.start.localeCompare(b.start));
+  }
+
+  slots.forEach(slot=>{
+    const eligible=pendingTasks.filter(task=>{
+      if(slot.dayOffset<task.dueOffset)return false;
+      const exam=exams.filter(e=>e.subject_id===task.stat.subject.id&&e.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+      if(exam&&exam.date<slot.date)return false;
+      return !overlapsAny(slot.date,slot.start,slot.end,blocked);
+    });
+    if(!eligible.length)return;
+
+    eligible.sort((a,b)=>{
+      const aCount=dayCounts.get(`${a.stat.subject.id}|${slot.date}`)||0;
+      const bCount=dayCounts.get(`${b.stat.subject.id}|${slot.date}`)||0;
+      const aSpread=a.stat.lastDate===slot.date?0.45:1;
+      const bSpread=b.stat.lastDate===slot.date?0.45:1;
+      const aScore=a.priority*aSpread/(1+a.stat.allocated*0.9+aCount*1.5);
+      const bScore=b.priority*bSpread/(1+b.stat.allocated*0.9+bCount*1.5);
+      return bScore-aScore||(tieBreak.get(a.stat.subject.id)-tieBreak.get(b.stat.subject.id));
+    });
+
+    const chosen=eligible[0];
+    const session={id:makeId("session"),owner_id:OWNER_ID,subject_id:chosen.stat.subject.id,date:slot.date,start:slot.start,end:slot.end,type:chosen.type,generated:true,completed:false};
+    plannedSessions.push(session);
+    blocked.push(session);
+    chosen.stat.allocated++;
+    chosen.stat.lastDate=slot.date;
+    dayCounts.set(`${chosen.stat.subject.id}|${slot.date}`,(dayCounts.get(`${chosen.stat.subject.id}|${slot.date}`)||0)+1);
+    pendingTasks=pendingTasks.filter(t=>t!==chosen);
+    created++;minutesCreated+=50;
+
+    if(chosen.type==="Learning"){
+      chosen.stat.firstDate=slot.date;
+      intervals.forEach((offset,index)=>revisionTasks.push({
+        stat:chosen.stat,
+        type:["Active Recall","Practice","Spaced Revision"][index],
+        dueOffset:dates.indexOf(slot.date)+offset,
+        priority:chosen.priority
+      }));
+      pendingTasks.push(...revisionTasks.splice(0));
+    }
+  });
+
+  // Persist only after a valid generation attempt; preserve the prior plan on storage failure.
+  if(saveSessions()){
+    renderScheduler();
+    if(created){
+      const totalSlots=slots.length;
+      const message=regenerate
+        ?`Timetable regenerated: ${created} sessions (${(minutesCreated/60).toFixed(1)} hours).`
+        :`Weekly plan generated: ${created} sessions (${(minutesCreated/60).toFixed(1)} hours).`;
+      notify(message);
+      const unscheduled= Math.max(0,subjectStats.length*4-created);
+      if(unscheduled)console.info(`${unscheduled} learning/revision blocks could not fit in available slots.`);
+    }else{
+      plannedSessions=originalSessions;
+      saveSessions();renderScheduler();
+      notify("Insufficient usable availability: add longer or more future time slots, or resolve existing manual-session conflicts.");
+    }
+  }else{
+    plannedSessions=originalSessions;
+    renderScheduler();
+  }
+}
+document.getElementById("generatePlanBtn").addEventListener("click",()=>generateWeeklyPlan(false));
+document.getElementById("regeneratePlanBtn").addEventListener("click",()=>generateWeeklyPlan(true));
+
+// Validate pre-existing/manual sessions against availability and current subject links.
+plannedSessions=plannedSessions.filter(s=>validSessionRecord(s)&&isInsideAvailability(s.date,s.start,s.end));
+const sortedSessions=[...plannedSessions].sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+const conflictIds=new Set();
+for(let i=1;i<sortedSessions.length;i++){
+  const previous=sortedSessions[i-1],current=sortedSessions[i];
+  if(previous.date===current.date&&current.start<previous.end)conflictIds.add(current.id);
+}
+if(conflictIds.size)plannedSessions=plannedSessions.filter(s=>!conflictIds.has(s.id));
+
+// Phase 5 — Session History & Analytics, calculated from persisted session records.
+function formatStudyDuration(totalMinutes){
+  const mins=Math.max(0,Math.round(totalMinutes||0)),hours=Math.floor(mins/60),remaining=mins%60;
+  return hours?`${hours}h ${remaining}m`:`${remaining}m`;
+}
+function allHistorySessions(){
+  return plannedSessions.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start));
+}
+function refreshHistorySubjectFilter(){
+  const select=document.getElementById("historySubjectFilter"),prior=select.value;
+  select.innerHTML='<option value="">All subjects</option>'+subjects.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)}</option>`).join("");
+  if(subjects.some(s=>s.id===prior))select.value=prior;
+}
+function filteredHistorySessions(){
+  const subject=document.getElementById("historySubjectFilter").value;
+  const status=document.getElementById("historyStatusFilter").value;
+  const date=document.getElementById("historyDateFilter").value;
+  return allHistorySessions().filter(s=>(!subject||s.subject_id===subject)&&(!date||s.date===date)&&
+    (status==="all"||(status==="completed"&&s.completed===true)||(status==="pending"&&s.completed!==true)));
+}
+function renderHistory(){
+  refreshHistorySubjectFilter();
+  const all=allHistorySessions(),completed=all.filter(s=>s.completed===true),pending=all.length-completed.length;
+  const totalMinutes=all.reduce((n,s)=>n+sessionDuration(s),0),completedMinutes=completed.reduce((n,s)=>n+sessionDuration(s),0);
+  const rate=all.length?Math.round(completed.length/all.length*100):0;
+  document.getElementById("historyTotalHours").textContent=formatStudyDuration(totalMinutes);
+  document.getElementById("historyCompleted").textContent=completed.length;
+  document.getElementById("historyPending").textContent=pending;
+  document.getElementById("historyRate").textContent=`${rate}%`;
+  document.getElementById("historyCountTag").textContent=`${all.length} SESSIONS`;
+  const weekStart=mondayOf(todayISO()),weekDates=Array.from({length:7},(_,i)=>addDaysISO(weekStart,i));
+  const week=all.filter(s=>weekDates.includes(s.date)),weekDone=week.filter(s=>s.completed===true);
+  const totalWeekMinutes=week.reduce((n,s)=>n+sessionDuration(s),0);
+  const goalHours=document.getElementById("weeklyGoalHours");
+  if(goalHours)goalHours.textContent=formatStudyDuration(totalWeekMinutes);
+  const goalBar=document.getElementById("weeklyGoalBar");
+  if(goalBar)goalBar.style.width=`${Math.min(100,Math.round(totalWeekMinutes/(24*60)*100))}%`;
+  const goalCaption=document.getElementById("weeklyGoalCaption");
+  if(goalCaption)goalCaption.textContent=`${week.length} sessions planned this week · ${weekDone.length} completed`;
+
+  const weekRate=week.length?Math.round(weekDone.length/week.length*100):0;
+  document.getElementById("historyWeeklyRate").textContent=`${weekRate}%`;
+  document.getElementById("historyWeeklyCount").textContent=`${weekDone.length} of ${week.length} sessions completed`;
+  document.getElementById("historyWeeklyBar").style.width=`${weekRate}%`;
+  document.getElementById("historyCompletedTime").textContent=formatStudyDuration(weekDone.reduce((n,s)=>n+sessionDuration(s),0));
+  const activeDays=new Set(completed.map(s=>s.date)).size;
+  const weeklyActiveDays=new Set(weekDone.map(s=>s.date)).size;
+  document.getElementById("historyConsistency").textContent=`${weeklyActiveDays} / 7 days`;
+  document.getElementById("historyActiveDays").textContent=`${activeDays} days overall`;
+  const filtered=filteredHistorySessions();
+  document.getElementById("historyTableBody").innerHTML=filtered.map(s=>`<tr>
+    <td><strong>${escapeHTML(subjectName(s.subject_id))}</strong><br><small>${escapeHTML(s.type)}</small></td>
+    <td>${displayISO(s.date)}<br><small>${fmtTime(s.start)} – ${fmtTime(s.end)}</small></td>
+    <td>${formatStudyDuration(sessionDuration(s))}</td>
+    <td><span class="status ${s.completed===true?"":"pending"}">${s.completed===true?"Completed":"Pending"}</span></td>
+    <td><div class="history-actions"><button type="button" class="complete" data-history-complete="${escapeHTML(s.id)}">${s.completed===true?"Undo":"Complete"}</button><button type="button" data-history-edit="${escapeHTML(s.id)}">Edit</button><button type="button" class="delete" data-history-delete="${escapeHTML(s.id)}">Delete</button></div></td>
+  </tr>`).join("");
+  document.getElementById("historyEmpty").hidden=filtered.length>0;
+  const subjectTotals=new Map();
+  all.forEach(s=>subjectTotals.set(s.subject_id,(subjectTotals.get(s.subject_id)||0)+sessionDuration(s)));
+  const entries=[...subjectTotals.entries()].sort((a,b)=>b[1]-a[1]),maxSubject=Math.max(1,...entries.map(x=>x[1]));
+  document.getElementById("historySubjectChart").innerHTML=entries.length?entries.map(([id,value])=>`<div class="analytics-bar-row"><strong>${escapeHTML(subjectName(id))}</strong><div class="analytics-bar-track"><span style="width:${value/maxSubject*100}%"></span></div><small>${formatStudyDuration(value)}</small></div>`).join(""):'<div class="empty-hint">Your subject-wise study time will appear here when you have sessions.</div>';
+  const chartDates=Array.from({length:7},(_,i)=>addDaysISO(todayISO(),i-6));
+  const dayMinutes=chartDates.map(d=>completed.filter(s=>s.date===d).reduce((n,s)=>n+sessionDuration(s),0));
+  const maxDay=Math.max(1,...dayMinutes);
+  document.getElementById("historyWeeklyChart").innerHTML=chartDates.map((d,i)=>`<div class="analytics-day"><div class="analytics-day-track"><span style="height:${dayMinutes[i]/maxDay*100}%"></span></div><small>${weekdayForISO(d).slice(0,3)}</small><small>${dayMinutes[i]?formatStudyDuration(dayMinutes[i]):"—"}</small></div>`).join("");
+}
+function exportStudyHistory(){
+  const rows=[["Subject","Date","Start","End","Duration (minutes)","Type","Status"]];
+  allHistorySessions().forEach(s=>rows.push([subjectName(s.subject_id),s.date,s.start,s.end,sessionDuration(s),s.type,s.completed===true?"Completed":"Pending"]));
+  const csv=rows.map(row=>row.map(value=>`"${String(value).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="study-planner-session-history.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Your saved session history was exported.");
+}
+["historySubjectFilter","historyStatusFilter","historyDateFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderHistory));
+document.getElementById("clearHistoryFilters").addEventListener("click",()=>{
+  document.getElementById("historySubjectFilter").value="";
+  document.getElementById("historyStatusFilter").value="all";
+  document.getElementById("historyDateFilter").value="";
+  renderHistory();
+});
+document.getElementById("historyTableBody").addEventListener("click",e=>{
+  const complete=e.target.closest("[data-history-complete]"),edit=e.target.closest("[data-history-edit]"),del=e.target.closest("[data-history-delete]");
+  if(complete){
+    const session=plannedSessions.find(s=>s.id===complete.dataset.historyComplete);if(!session)return;
+    session.completed=session.completed!==true;
+    if(saveSessions()){renderScheduler();renderHistory();notify(session.completed?"Session marked completed.":"Session marked pending.");}
+  }
+  if(edit){const session=plannedSessions.find(s=>s.id===edit.dataset.historyEdit);if(session)openSessionModal(session);}
+  if(del){
+    const id=del.dataset.historyDelete;
+    if(confirm("Delete this study session permanently?")){
+      plannedSessions=plannedSessions.filter(s=>s.id!==id);
+      if(saveSessions()){renderScheduler();renderHistory();notify("Session deleted and analytics updated.");}
+    }
+  }
+});
+const originalRenderScheduler=renderScheduler;
+renderScheduler=function(){originalRenderScheduler();renderHistory();};
+const originalRenderAll=renderAll;
+renderAll=function(){originalRenderAll();if(typeof renderHistory==="function")renderHistory();};
+renderHistory();
+
+
+// Phase 6 foundation — Supabase authentication connection.
+// Public project URL + publishable/anon key only. Never put service-role credentials here.
+const SF_CONFIG_KEY="studyflow_supabase_config_v1";
+const SF_DEFAULT_URL="https://nmolwvlbpzyxlabiozzh.supabase.co";
+const SF_DEFAULT_KEY="sb_publishable_DlWsknmmuDvj_B327hd8ng_h3gjaD7-";
+let sfSupabase=null, sfUser=null, sfSyncBusy=false, sfSyncPending=false, sfSyncTimer=null;
+// Pre-fill the public project configuration supplied by the project owner.
+try{if(!localStorage.getItem(SF_CONFIG_KEY))localStorage.setItem(SF_CONFIG_KEY,JSON.stringify({url:SF_DEFAULT_URL,key:SF_DEFAULT_KEY}));}catch(e){console.warn(e);}
+function sfSetStatus(label){const el=document.getElementById("connectionStatus");if(el)el.textContent=label;}
+function sfAccountError(message){document.getElementById("accountError").textContent=message||"";}
+function sfConfig(){
+  try{return JSON.parse(localStorage.getItem(SF_CONFIG_KEY)||"null");}catch(e){return null;}
+}
+// Cloud data adapter. RLS remains the authority: all operations run as the signed-in user.
+function sfUuid(){return window.crypto?.randomUUID?crypto.randomUUID():makeId();}
+function sfNormalizeLocalIds(){
+  const idMap=new Map();
+  subjects=subjects.map(x=>{const old=x.id;const id=isUuid(old)?old:sfUuid();idMap.set(old,id);return {...x,id,owner_id:sfUser.id};});
+  exams=exams.map(x=>({...x,id:isUuid(x.id)?x.id:sfUuid(),subject_id:idMap.get(x.subject_id)||x.subject_id}));
+  availabilityRecords=availabilityRecords.map(x=>({...x,id:isUuid(x.id)?x.id:sfUuid(),owner_id:sfUser.id}));
+  plannedSessions=plannedSessions.map(x=>({...x,id:isUuid(x.id)?x.id:sfUuid(),owner_id:sfUser.id,subject_id:idMap.get(x.subject_id)||x.subject_id}));
+  localStorage.setItem(SUBJECTS_KEY,JSON.stringify(subjects));localStorage.setItem(EXAMS_KEY,JSON.stringify(exams));localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilityRecords));localStorage.setItem(SESSIONS_KEY,JSON.stringify(plannedSessions));
+}
+function isUuid(v){return typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);}
+async function sfPushAll(){
+  if(!sfSupabase||!sfUser)return;
+  if(sfSyncBusy){sfSyncPending=true;return;}
+  sfSyncBusy=true;sfSyncPending=false;
+  try{
+    sfNormalizeLocalIds();
+    const owner=sfUser.id;
+    const subjectRows=subjects.map(x=>({id:x.id,owner_id:owner,name:x.name,difficulty:x.difficulty}));
+    const examRows=exams.map(x=>({id:x.id,subject_id:x.subject_id,date:x.date}));
+    const availabilityRows=availabilityRecords.map(x=>({id:x.id||sfUuid(),owner_id:owner,weekday:x.weekday,start:x.start,end:x.end}));
+    const sessionRows=plannedSessions.map(x=>({id:x.id,owner_id:owner,subject_id:x.subject_id,date:x.date,start:x.start,end:x.end,type:x.type,generated:!!x.generated,completed:!!x.completed}));
+    for(const [table,rows] of [["subjects",subjectRows],["exams",examRows],["availability",availabilityRows],["sessions",sessionRows]]){
+      if(rows.length){const {error}=await sfSupabase.from(table).upsert(rows,{onConflict:"id"});if(error)throw error;}
+    }
+    // Mirror local deletions to the signed-in user's cloud rows. RLS still scopes
+    // every select/delete to records this account is allowed to access.
+    const syncSets=[
+      ["subjects",new Set(subjectRows.map(x=>x.id)),q=>q.eq("owner_id",owner)],
+      ["exams",new Set(examRows.map(x=>x.id)),q=>q],
+      ["availability",new Set(availabilityRows.map(x=>x.id)),q=>q.eq("owner_id",owner)],
+      ["sessions",new Set(sessionRows.map(x=>x.id)),q=>q.eq("owner_id",owner)]
+    ];
+    for(const [table,keepIds,scope] of syncSets){
+      const {data,error}=await scope(sfSupabase.from(table).select("id"));
+      if(error)throw error;
+      const stale=(data||[]).map(x=>x.id).filter(id=>!keepIds.has(id));
+      if(stale.length){const {error:deleteError}=await sfSupabase.from(table).delete().in("id",stale);if(deleteError)throw deleteError;}
+    }
+    sfSetStatus("CLOUD SYNCED");
+  }catch(err){console.error("Study Planner cloud sync:",err);sfSetStatus("SYNC ERROR");notify("Cloud sync failed: "+(err.message||"check Supabase SQL, table columns and RLS."));}
+  finally{
+    sfSyncBusy=false;
+    if(sfSyncPending){sfSyncPending=false;sfQueueSync();}
+  }
+}
+function sfQueueSync(){
+  if(!sfUser||!sfSupabase)return;
+  if(sfSyncBusy){sfSyncPending=true;return;}
+  clearTimeout(sfSyncTimer);sfSyncTimer=setTimeout(()=>sfPushAll(),450);
+}
+async function sfPullAll(){
+  if(!sfSupabase||!sfUser)return;
+  sfSetStatus("SYNCING…");
+  try{
+    const [a,b,c,d]=await Promise.all([
+      sfSupabase.from("subjects").select("id,owner_id,name,difficulty").eq("owner_id",sfUser.id),
+      sfSupabase.from("exams").select("id,subject_id,date"),
+      sfSupabase.from("availability").select("id,owner_id,weekday,start,end").eq("owner_id",sfUser.id),
+      sfSupabase.from("sessions").select("id,owner_id,subject_id,date,start,end,type,generated,completed").eq("owner_id",sfUser.id)
+    ]);
+    for(const result of [a,b,c,d])if(result.error)throw result.error;
+    if(!a.data.length){await sfPushAll();return;}
+    const ownedIds=new Set(a.data.map(x=>x.id));
+    subjects=a.data;exams=b.data.filter(x=>ownedIds.has(x.subject_id));availabilityRecords=c.data.map(x=>({...x,start:String(x.start).slice(0,5),end:String(x.end).slice(0,5)}));
+    plannedSessions=d.data.filter(x=>ownedIds.has(x.subject_id)).map(x=>({...x,start:String(x.start).slice(0,5),end:String(x.end).slice(0,5)}));
+    persist();localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilityRecords));saveSessions();
+    renderAll();renderAvailability();renderScheduler();renderHistory();sfSetStatus("CLOUD SYNCED");
+  }catch(err){console.error("StudyFlow cloud load:",err);sfSetStatus("SYNC ERROR");notify("Could not load cloud data: "+(err.message||"check schema and RLS."));}
+}
+// Local saves remain instant; signed-in users also synchronize to Supabase.
+function persist(){try{localStorage.setItem(SUBJECTS_KEY,JSON.stringify(subjects));localStorage.setItem(EXAMS_KEY,JSON.stringify(exams));sfQueueSync();return true;}catch(error){console.error(error);notify("Could not save browser data.");return false;}}
+function saveAvailability(){try{localStorage.setItem(AVAILABILITY_KEY,JSON.stringify(availabilityRecords));if(typeof plannedSessions!=="undefined"&&typeof reconcileSessionsWithAvailability==="function")reconcileSessionsWithAvailability();sfQueueSync();return true;}catch(err){console.error(err);notify("Could not save availability.");return false;}}
+function saveSessions(){try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(plannedSessions));sfQueueSync();return true;}catch(error){console.error(error);notify("Could not save sessions.");return false;}}
+function sfInitClient(){
+  const cfg=sfConfig();
+  if(!cfg||!cfg.url||!cfg.key||!window.supabase?.createClient){sfSetStatus("LOCAL MODE");return false;}
+  try{
+    const url=new URL(cfg.url);
+    if(url.protocol!=="https:"||!url.hostname.endsWith(".supabase.co"))throw new Error("Enter a valid Supabase project URL.");
+    const projectUrl=url.origin;
+    sfSupabase=window.supabase.createClient(projectUrl,cfg.key);
+    document.getElementById("supabaseUrl").value=cfg.url;
+    document.getElementById("supabaseAnonKey").value=cfg.key;
+    sfSupabase.auth.getSession().then(({data,error})=>{
+      if(error)throw error;
+      sfUser=data.session?.user||null;
+      sfSetStatus(sfUser?"SIGNED IN":"SUPABASE READY");
+      if(sfUser){document.getElementById("userAvatar").textContent=(sfUser.email||"S").slice(0,1).toUpperCase();sfPullAll();}
+    }).catch(err=>{console.error(err);sfSetStatus("AUTH ERROR");});
+    return true;
+  }catch(err){console.error(err);sfSetStatus("CONFIG ERROR");return false;}
+}
+function sfSaveConfig(){
+  const url=document.getElementById("supabaseUrl").value.trim();
+  const key=document.getElementById("supabaseAnonKey").value.trim();
+  if(!url||!key){sfAccountError("Enter both the Supabase project URL and public anon/publishable key.");return false;}
+  try{const parsed=new URL(url);if(parsed.protocol!=="https:"||!parsed.hostname.endsWith(".supabase.co"))throw new Error();}
+  catch(e){sfAccountError("Use the HTTPS URL shown in your Supabase project settings.");return false;}
+  localStorage.setItem(SF_CONFIG_KEY,JSON.stringify({url,key}));
+  if(!sfInitClient()){sfAccountError("Could not initialize Supabase. Check the URL, key and internet connection.");return false;}
+  sfAccountError("");return true;
+}
+document.getElementById("supabaseOpenBtn").addEventListener("click",()=>{sfAccountError("");openModal("accountModal");});
+document.getElementById("supabaseConfigForm").addEventListener("submit",e=>e.preventDefault());
+document.getElementById("testConnectionBtn").addEventListener("click",async()=>{
+  if(!sfSaveConfig())return;
+  const {data,error}=await sfSupabase.auth.getSession();
+  if(error){sfAccountError(error.message);return;}
+  sfAccountError("Supabase client initialized. Sign in or create an account to verify authentication.");
+  sfSetStatus(data.session?"SIGNED IN":"SUPABASE READY");
+});
+document.getElementById("signUpBtn").addEventListener("click",async()=>{
+  if(!sfSupabase&&!sfSaveConfig())return;
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||password.length<8){sfAccountError("Enter a valid email and a password of at least 8 characters.");return;}
+  const {data,error}=await sfSupabase.auth.signUp({email,password});
+  if(error){sfAccountError(error.message);return;}
+  sfUser=data.session?.user||null;sfSetStatus(data.session?"SIGNED IN":"CHECK EMAIL");
+  if(sfUser)await sfPullAll();
+  sfAccountError(data.session?"Account created and signed in.":"Account created. Check your email to confirm, then sign in.");
+});
+document.getElementById("signInBtn").addEventListener("click",async()=>{
+  if(!sfSupabase&&!sfSaveConfig())return;
+  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
+  if(!email||!password){sfAccountError("Enter your email and password.");return;}
+  const {data,error}=await sfSupabase.auth.signInWithPassword({email,password});
+  if(error){sfAccountError(error.message);return;}
+  sfUser=data.user;sfSetStatus("SIGNED IN");document.getElementById("userAvatar").textContent=(email||"S").slice(0,1).toUpperCase();
+  await sfPullAll();sfAccountError("Signed in. Cloud data sync initialized.");
+});
+document.getElementById("signOutBtn").addEventListener("click",async()=>{
+  if(!sfSupabase){sfAccountError("Connect Supabase first.");return;}
+  const {error}=await sfSupabase.auth.signOut();if(error){sfAccountError(error.message);return;}
+  sfUser=null;sfSetStatus("SUPABASE READY");document.getElementById("userAvatar").textContent="S";sfAccountError("Signed out. Local browser data remains on this device.");
+});
+sfInitClient();
+
+selectedWeekStart=mondayOf(todayISO());
+renderScheduler();
+
+</script>
+</body>
+</html>
